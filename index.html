@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Ron, Rhum, Rum? — Electronic Rum Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root,
+  [data-theme="dark"] {
+    --bg: #120b07;
+    --bg-radial: radial-gradient(circle at 20% 0%, rgba(194, 120, 62, 0.16), transparent 46%),
+                 radial-gradient(circle at 85% 15%, rgba(145, 78, 36, 0.14), transparent 42%),
+                 linear-gradient(180deg, #170e09 0%, #100906 100%);
+    --surface: #1d130e;
+    --surface-elevated: #261912;
+    --surface-glass: rgba(24, 15, 10, 0.86);
+    --surface-input: #140c08;
+    --border: rgba(217, 160, 91, 0.18);
+    --border-strong: rgba(217, 160, 91, 0.44);
+    --text: #f6ede0;
+    --text-muted: #c2ae96;
+    --text-subtle: #968169;
+    --accent: #dfa55d;
+    --accent-soft: rgba(223, 165, 93, 0.14);
+    --accent-strong: #f0bc75;
+    --accent-ink: #1a1008;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+    --pill-usa-bg: rgba(223, 165, 93, 0.14);
+    --pill-usa-fg: #ebba7b;
+    --pill-usa-bd: rgba(223, 165, 93, 0.34);
+    --pill-can-bg: rgba(196, 74, 74, 0.18);
+    --pill-can-fg: #f3a1a1;
+    --pill-can-bd: rgba(220, 95, 95, 0.4);
+    --pill-tr-bg: rgba(77, 156, 168, 0.18);
+    --pill-tr-fg: #9ed9e2;
+    --pill-tr-bd: rgba(98, 182, 194, 0.4);
+    --pill-mem-bg: rgba(145, 120, 150, 0.2);
+    --pill-mem-fg: #d1b9d6;
+    --pill-mem-bd: rgba(168, 140, 173, 0.38);
+    --badge-top-bg: rgba(223, 165, 93, 0.22);
+    --badge-top-fg: #f6cc8f;
+    --danger: #e57a6d;
+    --success: #7fc28d;
+    --backdrop: rgba(8, 5, 3, 0.78);
+  }
+
+  [data-theme="light"] {
+    --bg: #f6efe3;
+    --bg-radial: radial-gradient(circle at 18% 0%, rgba(196, 142, 74, 0.14), transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(160, 108, 54, 0.08), transparent 40%),
+                 linear-gradient(180deg, #faf4e8 0%, #f1e7d7 100%);
+    --surface: #fffbf4;
+    --surface-elevated: #f5ebd9;
+    --surface-glass: rgba(250, 244, 232, 0.9);
+    --surface-input: #fffdf8;
+    --border: rgba(138, 86, 36, 0.19);
+    --border-strong: rgba(138, 86, 36, 0.46);
+    --text: #22150e;
+    --text-muted: #5b4534;
+    --text-subtle: #7f6651;
+    --accent: #9c5d1d;
+    --accent-soft: rgba(156, 93, 29, 0.12);
+    --accent-strong: #7e4914;
+    --accent-ink: #fffaf0;
+    --shadow: 0 10px 26px rgba(56, 34, 14, 0.12);
+    --shadow-sm: 0 3px 10px rgba(56, 34, 14, 0.07);
+    --pill-usa-bg: rgba(156, 93, 29, 0.11);
+    --pill-usa-fg: #7f4712;
+    --pill-usa-bd: rgba(156, 93, 29, 0.3);
+    --pill-can-bg: rgba(173, 46, 46, 0.1);
+    --pill-can-fg: #8c2121;
+    --pill-can-bd: rgba(173, 46, 46, 0.32);
+    --pill-tr-bg: rgba(34, 114, 128, 0.1);
+    --pill-tr-fg: #1d5f6b;
+    --pill-tr-bd: rgba(34, 114, 128, 0.3);
+    --pill-mem-bg: rgba(107, 79, 115, 0.11);
+    --pill-mem-fg: #583c60;
+    --pill-mem-bd: rgba(107, 79, 115, 0.3);
+    --badge-top-bg: rgba(156, 93, 29, 0.15);
+    --badge-top-fg: #6c3b0b;
+    --danger: #b53a2d;
+    --success: #2a783d;
+    --backdrop: rgba(30, 18, 10, 0.56);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image: var(--bg-radial);
+    background-attachment: fixed;
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+
+  .app-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  /* Header */
+  .site-header {
+    padding: max(1.1rem, env(safe-area-inset-top)) 0 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .brand-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  .brand-subtitle {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-elevated);
+    border-color: var(--border-strong);
+    color: var(--accent-strong);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+
+  .icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Summary Bar */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 1rem 0 0.9rem;
+  }
+
+  @media (min-width: 680px) {
+    .summary-bar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.72rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+
+  .stat-value {
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-value span.muted {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-subtle);
+  }
+
+  .stat-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Sticky Search & Controls */
+  .controls-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    margin-left: calc(-1 * max(1rem, env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(1rem, env(safe-area-inset-right)));
+    padding: 0.75rem max(1rem, env(safe-area-inset-left)) 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-subtle);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0 2.6rem 0 2.55rem;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .search-input::placeholder {
+    color: var(--text-subtle);
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 0.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-subtle);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear.visible {
+    display: inline-flex;
+  }
+
+  .search-clear:hover {
+    color: var(--text);
+    background: var(--surface-elevated);
+  }
+
+  .filter-toggle-btn {
+    height: 46px;
+    padding: 0 0.95rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .filter-toggle-btn:hover,
+  .filter-toggle-btn.has-filters {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .filter-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .filter-badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-badge.visible {
+    display: inline-flex;
+  }
+
+  /* Quick Chips Row */
+  .chips-scroll {
+    max-width: 1440px;
+    margin: 0.6rem auto 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chips-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip-divider {
+    width: 1px;
+    height: 22px;
+    background: var(--border);
+    flex-shrink: 0;
+    margin: 0 0.15rem;
+  }
+
+  .chip {
+    height: 36px;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.16s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .chip .chip-count {
+    font-size: 0.72rem;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Filter Panel */
+  .filter-panel {
+    display: none;
+    max-width: 1440px;
+    margin: 0.75rem auto 0;
+    padding: 0.85rem;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .filter-panel.open {
+    display: block;
+  }
+
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 600px) {
+    .filter-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .filter-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    min-width: 0;
+  }
+
+  .field label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+
+  .field select {
+    width: 100%;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 0 0.7rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .field select:focus {
+    border-color: var(--accent);
+  }
+
+  .filter-panel-footer {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .active-summary {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .text-btn {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .text-btn:hover {
+    background: var(--accent-soft);
+  }
+
+  /* Results Header */
+  .results-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1rem 0 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .results-count {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .results-count strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .source-pill {
+    font-size: 0.72rem;
+    color: var(--text-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .source-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  /* Bottle Grid */
+  .rum-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 660px) {
+    .rum-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .rum-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+  }
+
+  @media (min-width: 1380px) {
+    .rum-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .rum-card {
+    appearance: none;
+    text-align: left;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem 1.05rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: inherit;
+    font-family: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+  }
+
+  .rum-card:hover {
+    background: var(--surface-elevated);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .rum-card:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .card-heading {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .card-name {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .card-distillery {
+    margin: 0.22rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .rating-pill {
+    flex-shrink: 0;
+    min-width: 52px;
+    padding: 0.28rem 0.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-input);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.24rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rating-pill.rated {
+    color: var(--accent-strong);
+    border-color: var(--border-strong);
+    background: var(--accent-soft);
+  }
+
+  .rating-pill.elite {
+    background: var(--badge-top-bg);
+    color: var(--badge-top-fg);
+    border-color: var(--accent);
+  }
+
+  .rating-pill svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+  }
+
+  .card-category {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+  }
+
+  .tag {
+    font-size: 0.71rem;
+    font-weight: 500;
+    padding: 0.2rem 0.52rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--surface-input);
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tag.proof {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag.col-usa {
+    background: var(--pill-usa-bg);
+    color: var(--pill-usa-fg);
+    border-color: var(--pill-usa-bd);
+  }
+
+  .tag.col-canada {
+    background: var(--pill-can-bg);
+    color: var(--pill-can-fg);
+    border-color: var(--pill-can-bd);
+  }
+
+  .tag.col-transit {
+    background: var(--pill-tr-bg);
+    color: var(--pill-tr-fg);
+    border-color: var(--pill-tr-bd);
+  }
+
+  .tag.col-memoriam {
+    background: var(--pill-mem-bg);
+    color: var(--pill-mem-fg);
+    border-color: var(--pill-mem-bd);
+  }
+
+  /* Empty State */
+  .empty-state {
+    grid-column: 1 / -1;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: 18px;
+  }
+
+  .empty-state h3 {
+    margin: 0 0 0.4rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--text);
+  }
+
+  .empty-state p {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .primary-btn {
+    height: 44px;
+    padding: 0 1.2rem;
+    border-radius: 11px;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: background 0.16s ease, transform 0.12s ease;
+  }
+
+  .primary-btn:hover {
+    background: var(--accent-strong);
+  }
+
+  .primary-btn:active {
+    transform: scale(0.97);
+  }
+
+  .secondary-btn {
+    height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .secondary-btn:hover {
+    background: var(--surface-elevated);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--backdrop);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 1.25rem;
+    }
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    padding: 1.25rem 1.25rem max(1.4rem, env(safe-area-inset-bottom));
+    animation: slideUp 0.2s ease-out;
+  }
+
+  @media (min-width: 640px) {
+    .modal-sheet {
+      border-radius: 22px;
+      padding: 1.55rem 1.65rem;
+      animation: fadeScale 0.18s ease-out;
+    }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(28px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes fadeScale {
+    from { transform: scale(0.96); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.6rem, 4.5vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .modal-subtitle {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-input);
+    color: var(--text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-close:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .modal-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .highlight-box {
+    background: var(--surface-input);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem;
+  }
+
+  .highlight-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+
+  .highlight-val {
+    margin-top: 0.2rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .highlight-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+
+  .meter-track {
+    margin-top: 0.45rem;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b86c2f, #f0bc75);
+    transition: width 0.3s ease;
+  }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+  }
+
+  @media (min-width: 480px) {
+    .spec-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .spec-item {
+    background: var(--surface-input);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .spec-item.full {
+    grid-column: 1 / -1;
+  }
+
+  .spec-key {
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+
+  .spec-val {
+    margin-top: 0.18rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  /* Tasting Notes in Detail Modal */
+  .notes-card {
+    background: var(--surface-input);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem;
+    margin-bottom: 1.05rem;
+  }
+  .notes-card-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+  }
+  .notes-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .notes-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  @media (min-width: 480px) {
+    .notes-row {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+  }
+  .notes-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    min-width: 58px;
+    padding-top: 0.18rem;
+    flex-shrink: 0;
+  }
+  .notes-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+    flex: 1;
+  }
+  .note-chip {
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.18rem 0.52rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .notes-plain {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    white-space: pre-line;
+    line-height: 1.48;
+  }
+
+  .modal-quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .modal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .modal-nav-pos {
+    font-size: 0.78rem;
+    color: var(--text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .settings-body h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .settings-steps {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    line-height: 1.48;
+  }
+
+  .settings-input {
+    width: 100%;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 0 0.8rem;
+    outline: none;
+  }
+
+  .settings-input:focus {
+    border-color: var(--accent);
+  }
+
+  .settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .status-box {
+    padding: 0.65rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-input);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .status-box.ok {
+    border-color: rgba(127, 194, 141, 0.45);
+    color: var(--success);
+  }
+
+  .status-box.err {
+    border-color: rgba(229, 122, 109, 0.5);
+    color: var(--danger);
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-subtle);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface-elevated);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 200;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-kicker">House Rum Cellar &amp; Tiki Lounge</span>
+        <h1 class="brand-title">Ron, Rhum, Rum?</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
+          <svg id="themeIconDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="Menu info &amp; CSV update" aria-label="Menu info and CSV update settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-bar" aria-label="Collection summary">
+      <div class="stat-card">
+        <span class="stat-label">Matching Bottles</span>
+        <span class="stat-value" id="statCount">0 <span class="muted">/ 0</span></span>
+        <span class="stat-sub" id="statCollectionBreakdown">149 USA · 5 Canada</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">House Picks (8.5+)</span>
+        <span class="stat-value" id="statHousePicks">0</span>
+        <span class="stat-sub" id="statCategoriesCount">27 SC categories</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Top Rated (8.0+)</span>
+        <span class="stat-value" id="statTopRated">0</span>
+        <span class="stat-sub" id="statAvgRating">Avg RumX —</span>
+      </div>
+    </section>
+
+    <div class="controls-sticky">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search bottle, distillery, country, or category…" autocomplete="off" />
+          <button id="searchClearBtn" class="search-clear" type="button" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <button id="filterToggleBtn" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filterPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          <span>Filters</span>
+          <span class="filter-badge" id="filterBadge">0</span>
+        </button>
+      </div>
+
+      <div class="chips-scroll" id="quickChips" role="group" aria-label="Quick collection and highlight filters">
+        <button class="chip active" type="button" data-collection="ALL">All <span class="chip-count" id="ccAll"></span></button>
+        <button class="chip" type="button" data-collection="USA">USA <span class="chip-count" id="ccUSA"></span></button>
+        <button class="chip" type="button" data-collection="Canada">Canada <span class="chip-count" id="ccCanada"></span></button>
+        <button class="chip" type="button" data-collection="In Transit">In Transit <span class="chip-count" id="ccTransit"></span></button>
+        <button class="chip" type="button" data-collection="In Memoriam">In Memoriam <span class="chip-count" id="ccMemoriam"></span></button>
+        <span class="chip-divider" aria-hidden="true"></span>
+        <button class="chip" type="button" data-quick="TOP_RATED">Highest Rated (8.0+)</button>
+        <button class="chip" type="button" data-quick="HOUSE_PICKS">★ House Picks (8.5+)</button>
+        <button class="chip" type="button" data-quick="OVERPROOF">Overproof (110+)</button>
+        <button class="chip" type="button" data-quick="POT_STILL">Pot Still</button>
+      </div>
+
+      <div class="filter-panel" id="filterPanel">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="categorySelect">Smuggler's Cove Category</label>
+            <select id="categorySelect"></select>
+          </div>
+          <div class="field">
+            <label for="countrySelect">Country of Origin</label>
+            <select id="countrySelect"></select>
+          </div>
+          <div class="field">
+            <label for="baseSelect">Fermentable Base</label>
+            <select id="baseSelect"></select>
+          </div>
+          <div class="field">
+            <label for="distillationSelect">Distillation</label>
+            <select id="distillationSelect"></select>
+          </div>
+          <div class="field">
+            <label for="sortSelect">Sort By</label>
+            <select id="sortSelect">
+              <option value="name_asc">Name (A–Z)</option>
+              <option value="rating_desc">RumX Rating (High → Low)</option>
+              <option value="proof_desc">Proof (High → Low)</option>
+              <option value="proof_asc">Proof (Low → High)</option>
+              <option value="country_asc">Country (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-panel-footer">
+          <span class="active-summary" id="activeSummary">Showing entire cellar</span>
+          <button class="text-btn" id="resetFiltersBtn" type="button">Reset all filters</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="results-meta">
+        <div class="results-count" id="resultsCount">Loading menu…</div>
+        <div class="source-pill">
+          <span class="source-dot" aria-hidden="true"></span>
+          <span id="sourceLabel">Snapshot from Google Sheet · Rum Inventory</span>
+        </div>
+      </div>
+      <div class="rum-grid" id="rumGrid" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Ron, Rhum, Rum? · Tap any bottle for full tasting &amp; technical specs</span>
+      <span id="footerCount">157 bottles listed (149 USA · 5 Canada · 2 In Transit · 1 In Memoriam)</span>
+    </footer>
+  </div>
+
+  <!-- Bottle Detail / Tasting Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div style="min-width:0;flex:1;">
+          <div class="modal-kicker" id="detailCategory">—</div>
+          <h2 class="modal-title" id="detailTitle">—</h2>
+          <p class="modal-subtitle" id="detailDistillery">—</p>
+        </div>
+        <button class="modal-close" id="detailCloseBtn" type="button" aria-label="Close tasting card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-highlights">
+        <div class="highlight-box">
+          <div class="highlight-label">RumX Rating</div>
+          <div class="highlight-val" id="detailRating">N/A</div>
+          <div class="meter-track"><div class="meter-fill" id="detailRatingBar" style="width:0%"></div></div>
+          <div class="highlight-sub" id="detailRatingSub">Scale 0–10</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-label">Strength</div>
+          <div class="highlight-val" id="detailProof">—</div>
+          <div class="highlight-sub" id="detailAbv">—</div>
+        </div>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-item">
+          <div class="spec-key">Which Collection?</div>
+          <div class="spec-val" id="detailCollection">—</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-key">Country of Origin</div>
+          <div class="spec-val" id="detailCountry">—</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-key">Distillation</div>
+          <div class="spec-val" id="detailDistillation">—</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-key">Fermentable Base</div>
+          <div class="spec-val" id="detailBase">—</div>
+        </div>
+        <div class="spec-item full">
+          <div class="spec-key">Smuggler's Cove Category</div>
+          <div class="spec-val" id="detailCategoryFull">—</div>
+        </div>
+      </div>
+
+      <div class="notes-card" id="detailNotesCard" style="display:none">
+        <div class="notes-card-title">Tasting Notes</div>
+        <div class="notes-rows" id="detailNotesBody"></div>
+      </div>
+
+      <div class="modal-quick-filters" id="detailQuickFilters"></div>
+
+      <div class="modal-nav">
+        <button class="secondary-btn" id="detailPrevBtn" type="button">← Previous</button>
+        <span class="modal-nav-pos" id="detailNavPos">1 / 1</span>
+        <button class="secondary-btn" id="detailNextBtn" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Live CSV Update Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Menu Management</div>
+          <h2 class="modal-title" id="settingsTitle">Update from Google Sheets</h2>
+          <p class="modal-subtitle">Load the latest inventory anytime without rebuilding this app.</p>
+        </div>
+        <button class="modal-close" id="settingsCloseBtn" type="button" aria-label="Close settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <div>
+          <h4>How to publish your CSV</h4>
+          <ol class="settings-steps">
+            <li>Open <strong>Ron, Rhum, Rum?</strong> in Google Sheets and select the <strong>Rum Inventory</strong> tab.</li>
+            <li>Go to <strong>File → Share → Publish to web</strong>.</li>
+            <li>Choose <strong>Rum Inventory</strong> (instead of Entire Document) and select <strong>Comma-separated values (.csv)</strong>.</li>
+            <li>Click <strong>Publish</strong>, copy the generated <code>https://docs.google.com/.../pub?...output=csv</code> URL, and paste it below.</li>
+          </ol>
+        </div>
+
+        <div class="field">
+          <label for="csvUrlInput">Published Google Sheets CSV URL</label>
+          <input id="csvUrlInput" class="settings-input" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+        </div>
+
+        <div class="settings-actions">
+          <button class="primary-btn" id="loadCsvBtn" type="button">Load Published CSV</button>
+          <button class="secondary-btn" id="resetDataBtn" type="button">Reset to Built-In Snapshot</button>
+        </div>
+
+        <div class="status-box" id="csvStatusBox">
+          Currently displaying built-in snapshot (157 rows from rows 5–161 of <strong>Rum Inventory</strong>: 149 USA, 5 Canada, 2 In Transit, 1 In Memoriam; summary cell B2 counts USA + Canada = 154).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const INITIAL_RUMS = [{"id":1,"row":5,"name":"Doorly’s 12 Year Old","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Oak, Vanilla, Coconut, Almond, Raisin\n• Palate: Toffee, Spice, Nutmeg, Chocolate, Fruit, Honey\n• Finish: Warm, Dry, Long, Smooth","rating":7.8,"ratingRaw":"7.8"},{"id":2,"row":6,"name":"Doorly’s 14 Year Old","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":96,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Coconut, Oak, Caramel, Apricot, Orange\n• Palate: Caramel, Fruit, Spice, Toffee, Leather, Cocoa\n• Finish: Long, Dry, Warm, Woody","rating":8.1,"ratingRaw":"8.1"},{"id":3,"row":7,"name":"Doorly’s 5 Year Old","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Caramel, Oak, Coconut, Honey\n• Palate: Coconut, Nutmeg, Toffee, Banana, Pepper\n• Finish: Short, Warm, Sweet, Light","rating":7.1,"ratingRaw":"7.1"},{"id":4,"row":8,"name":"Doorly’s 8 Year Old","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Toffee, Vanilla, Oak, Caramel, Coconut, Almond\n• Palate: Caramel, Almond, Spice, Honey, Toast\n• Finish: Medium, Dry, Warm, Smooth","rating":7.3,"ratingRaw":"7.3"},{"id":5,"row":9,"name":"Doorly's White Rum","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":80,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Vanilla, Citrus, Cane, Coconut, Almond\n• Palate: Coconut, Almond, Crisp, Lime, Pepper\n• Finish: Clean, Light, Dry, Crisp","rating":6.9,"ratingRaw":"6.9"},{"id":6,"row":10,"name":"Doorly’s XO","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Raisin, Vanilla, Oak, Sherry, Fig, Caramel\n• Palate: Sherry, Caramel, Nut, Plum, Spice\n• Finish: Smooth, Warm, Long, Sweet","rating":7.5,"ratingRaw":"7.5"},{"id":7,"row":11,"name":"Foursquare Exceptional Cask Selection Mark XXVII \"Equidem\"","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":122,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Fruit, Oak, Raisin, Port, Vanilla\n• Palate: Port, Chocolate, Spice, Plum, Toffee, Leather\n• Finish: Long, Dry, Warm, Rich","rating":8.9,"ratingRaw":"8.9"},{"id":8,"row":12,"name":"Foursquare Exceptional Cask Selection Mark XXVIII \"Convocation\"","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":124,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Raisin, Oak, Caramel, Fig, Honey\n• Palate: Caramel, Plum, Spice, Chocolate, Almond, Leather\n• Finish: Long, Warm, Dry, Oaky","rating":8.7,"ratingRaw":"8.7"},{"id":9,"row":13,"name":"Foursquare Exceptional Cask Selection Mark XXXI \"Epilogue\"","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":114,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Vanilla, Caramel, Oak, Coconut, Honey, Raisin\n• Palate: Coconut, Chocolate, Spice, Leather, Toffee, Orange\n• Finish: Long, Warm, Dry, Nutty","rating":8.7,"ratingRaw":"8.7"},{"id":10,"row":14,"name":"Foursquare Spiced Rum","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":70,"distillation":"Blend","category":"Flavored/Infused Rum","notes":"• Nose: Vanilla, Cinnamon, Nutmeg, Clove, Orange\n• Palate: Clove, Ginger, Caramel, Allspice, Honey\n• Finish: Sweet, Warm, Spicy, Smooth","rating":7.1,"ratingRaw":"7.1"},{"id":11,"row":15,"name":"Old Brigand Black Label","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Oak, Vanilla, Almond, Coconut\n• Palate: Toffee, Almond, Spice, Fruit, Honey\n• Finish: Medium, Dry, Warm, Smooth","rating":7.5,"ratingRaw":"7.5"},{"id":12,"row":16,"name":"R.L. Seale’s 10 Year Old","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Oak, Coconut, Caramel, Almond, Raisin\n• Palate: Caramel, Fruit, Spice, Toffee, Cocoa, Pepper\n• Finish: Warm, Dry, Long, Balanced","rating":7.9,"ratingRaw":"7.9"},{"id":13,"row":17,"name":"Rolling Fork Small Batch Rum The Amburana Odyssey","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":118.3,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Cinnamon, Cocoa, Vanilla, Cola, Caramel, Nutmeg\n• Palate: Caramel, Cola, Spice, Frosting, Molasses, Oak\n• Finish: Sweet, Short, Warm, Spicy","rating":null,"ratingRaw":"N/A"},{"id":14,"row":18,"name":"Spinnaker Barbados FS 2014","distillery":"Foursquare Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":116.8,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Cacao, Cherry, Coconut, Nutmeg, Oak, Mint\n• Palate: Toffee, Fig, Caramel, Pecan, Vanilla, Smoke\n• Finish: Long, Oaky, Warm, Rich","rating":null,"ratingRaw":"N/A"},{"id":15,"row":19,"name":"Mount Gay Black Barrel Double Cask Blend","distillery":"Mount Gay Distilleries","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Oak, Smoke, Caramel, Banana\n• Palate: Caramel, Pepper, Spice, Toffee, Fruit\n• Finish: Warm, Crisp, Medium, Dry","rating":7.0,"ratingRaw":"7"},{"id":16,"row":20,"name":"Mount Gay XO Triple Cask Blend","distillery":"Mount Gay Distilleries","collection":"USA","country":"Barbados","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Vanilla, Banana, Oak, Fig, Coconut\n• Palate: Oak, Spice, Chocolate, Toffee, Almond, Orange\n• Finish: Smooth, Long, Warm, Balanced","rating":7.8,"ratingRaw":"7.8"},{"id":17,"row":21,"name":"Kaniché XO Double Wood","distillery":"Stade's West Indies Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Coconut, Oak, Honey, Caramel\n• Palate: Caramel, Honey, Spice, Banana, Almond\n• Finish: Smooth, Sweet, Warm, Light","rating":7.4,"ratingRaw":"7.4"},{"id":18,"row":22,"name":"Planteray (Plantation) Barbados 5 Years","distillery":"Stade's West Indies Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Coconut, Caramel, Banana, Oak\n• Palate: Oak, Banana, Spice, Toffee, Pineapple\n• Finish: Warm, Sweet, Medium, Smooth","rating":7.1,"ratingRaw":"7.1"},{"id":19,"row":23,"name":"Planteray (Plantation) Barbados D.A.S.H. Extreme Series VI 2026 Legends of Rum","distillery":"Stade's West Indies Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":118,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Apricot, Orange, Mango, Fig, Floral, Vanilla\n• Palate: Coconut, Chocolate, Peach, Almond, Spice, Cream\n• Finish: Long, Cocoa, Banana, Toasted","rating":8.2,"ratingRaw":"8.2"},{"id":20,"row":24,"name":"Planteray (Plantation) Cut & Dry Coconut","distillery":"Stade's West Indies Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":80,"distillation":"Blend","category":"Flavored/Infused Rum","notes":"• Nose: Coconut, Vanilla, Cream, Cane, Almond\n• Palate: Coconut, Caramel, Cinnamon, Vanilla, Toast\n• Finish: Sweet, Smooth, Warm, Creamy","rating":7.5,"ratingRaw":"7.5"},{"id":21,"row":25,"name":"Planteray (Plantation) XO 20th Anniversary","distillery":"Stade's West Indies Rum Distillery","collection":"USA","country":"Barbados","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Coconut, Vanilla, Banana, Caramel, Mango, Oak\n• Palate: Chocolate, Caramel, Spice, Coconut, Honey, Almond\n• Finish: Long, Sweet, Smooth, Warm","rating":8.0,"ratingRaw":"8"},{"id":22,"row":26,"name":"Spinnaker Cigar Blend No. 1","distillery":"Foursquare Rum Distillery & Diamond Distillery","collection":"USA","country":"Barbados & Guyana","base":"Molasses","proof":109,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Tobacco, Cinnamon, Oak, Cherry, Cocoa, Molasses\n• Palate: Cherry, Fig, Molasses, Marshmallow, Chocolate, Spice\n• Finish: Long, Warm, Rich, Sweet","rating":null,"ratingRaw":"N/A"},{"id":23,"row":27,"name":"Foursquare & Hampden Probitas","distillery":"Foursquare Rum Distillery & Hampden Estate","collection":"USA","country":"Barbados & Jamaica","base":"Molasses","proof":94,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Banana, Vanilla, Citrus, Cane, Pineapple, Grass\n• Palate: Pineapple, Cane, Spice, Pepper, Citrus, Funk\n• Finish: Crisp, Dry, Clean, Warm","rating":8.0,"ratingRaw":"8"},{"id":24,"row":28,"name":"Foursquare & Hampden Probitas Green Label","distillery":"Foursquare Rum Distillery & Hampden Estate","collection":"USA","country":"Barbados & Jamaica","base":"Molasses","proof":114,"distillation":"Blend","category":"(5) Black Blended","notes":"• Nose: Molasses, Banana, Oak, Caramel, Smoke, Funk\n• Palate: Funk, Caramel, Spice, Pineapple, Cocoa, Pepper\n• Finish: Warm, Dry, Long, Bold","rating":7.5,"ratingRaw":"7.5"},{"id":25,"row":29,"name":"Planteray (Plantation) Original Dark","distillery":"Stade's West Indies Rum Distillery, Long Pond Distillery, & Clarendon Distillery","collection":"USA","country":"Barbados & Jamaica","base":"Molasses","proof":80,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Molasses, Smoke, Clove, Caramel, Plum\n• Palate: Caramel, Plum, Pepper, Vanilla, Raisin\n• Finish: Warm, Spicy, Medium, Sweet","rating":7.0,"ratingRaw":"7"},{"id":26,"row":30,"name":"Planteray (Plantation) Mister Fogg Navy Rum Sail N°2","distillery":"Stade's West Indies Rum Distillery, Diamond Distillery, Trinidad Distillers Ltd., Long Pond Distillery, Clarendon Distillery, & Rhumerie de Saint Aubin","collection":"USA","country":"Barbados, Guyana, Trinidad and Tobago, Jamaica, & Mauritius","base":"Molasses, Sugarcane Juice","proof":111.4,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Citrus, Vanilla, Spice, Molasses, Smoke\n• Palate: Fruit, Smoke, Oak, Caramel, Chocolate, Pepper\n• Finish: Bitter, Woody, Burnt, Allspice","rating":7.5,"ratingRaw":"7.5"},{"id":27,"row":31,"name":"Planteray (Plantation) O.F.T.D","distillery":"Stade's West Indies Rum Distillery, Diamond Distillery, Long Pond Distillery, & Clarendon Distillery","collection":"USA","country":"Barbados, Jamaica, & Guyana","base":"Molasses","proof":138,"distillation":"Blend","category":"(6) Black Blended Overproof","notes":"• Nose: Molasses, Coffee, Smoke, Caramel, Pineapple, Clove\n• Palate: Caramel, Pineapple, Clove, Banana, Char, Pepper\n• Finish: Long, Hot, Smoky, Spicy","rating":7.5,"ratingRaw":"7.5"},{"id":28,"row":32,"name":"Planteray (Plantation) 3 Star","distillery":"Stade's West Indies Rum Distillery, Trinidad Distillers Ltd., Long Pond Distillery, & Clarendon Distillery","collection":"USA","country":"Barbados, Trinidad and Tobago, & Jamaica","base":"Molasses","proof":82.4,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Vanilla, Cane, Banana, Citrus, Floral\n• Palate: Citrus, Pepper, Floral, Pineapple, Clean\n• Finish: Clean, Light, Crisp, Short","rating":7.0,"ratingRaw":"7"},{"id":29,"row":33,"name":"Planteray (Plantation) Stiggins’ Fancy Pineapple","distillery":"Stade's West Indies Rum Distillery, Trinidad Distillers Ltd., Long Pond Distillery, & Clarendon Distillery","collection":"USA","country":"Barbados, Trinidad and Tobago, & Jamaica","base":"Molasses","proof":80,"distillation":"Blend","category":"Flavored/Infused Rum","notes":"• Nose: Pineapple, Smoke, Lime, Caramel, Clove\n• Palate: Pineapple, Clove, Caramel, Cinnamon, Citrus\n• Finish: Warm, Fruity, Sweet, Balanced","rating":7.3,"ratingRaw":"7.3"},{"id":30,"row":34,"name":"Goslings Black Seal","distillery":"Multiple","collection":"USA","country":"Bermuda","base":"Molasses","proof":80,"distillation":"Blend","category":"(5) Black Blended","notes":"• Nose: Molasses, Vanilla, Clove, Nutmeg, Caramel\n• Palate: Caramel, Nutmeg, Orange, Coffee, Licorice\n• Finish: Sweet, Short, Warm, Smooth","rating":6.0,"ratingRaw":"6"},{"id":31,"row":35,"name":"Avua Amburana Cachaça","distillery":"Fazenda da Quinta Agronegocios","collection":"USA","country":"Brazil","base":"Sugarcane Juice","proof":80,"distillation":"Pot","category":"Pot Still Aged Cachaça","notes":"• Nose: Cinnamon, Ginger, Honey, Cane, Floral, Spice\n• Palate: Chai, Vanilla, Cane, Nutmeg, Pepper\n• Finish: Warm, Spicy, Smooth, Long","rating":null,"ratingRaw":"N/A"},{"id":32,"row":36,"name":"Novo Fogo Barrel-Aged Cachaça","distillery":"Novo Fogo Distillery","collection":"USA","country":"Brazil","base":"Sugarcane Juice","proof":80,"distillation":"Pot","category":"Pot Still Aged Cachaça","notes":"• Nose: Vanilla, Banana, Oak, Grass, Caramel\n• Palate: Caramel, Grass, Pepper, Cane, Almond\n• Finish: Smooth, Warm, Crisp, Medium","rating":null,"ratingRaw":"N/A"},{"id":33,"row":37,"name":"Novo Fogo Silver Cachaça","distillery":"Novo Fogo Distillery","collection":"USA","country":"Brazil","base":"Sugarcane Juice","proof":80,"distillation":"Pot","category":"Pot Still Unaged Cachaça","notes":"• Nose: Grass, Citrus, Cane, Floral, Lime\n• Palate: Lime, Pepper, Mineral, Herbal, Crisp\n• Finish: Crisp, Clean, Bright, Short","rating":null,"ratingRaw":"N/A"},{"id":34,"row":38,"name":"Havana Club Añejo 7 Años","distillery":"Ronera San José","collection":"Canada","country":"Cuba","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Vanilla, Tobacco, Cocoa, Oak, Caramel, Plum\n• Palate: Caramel, Oak, Spice, Leather, Coffee, Fruit\n• Finish: Warm, Dry, Long, Smooth","rating":7.0,"ratingRaw":"7"},{"id":35,"row":39,"name":"Havana Club Añejo Especial","distillery":"Ronera San José","collection":"Canada","country":"Cuba","base":"Molasses","proof":75,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Caramel, Vanilla, Honey, Citrus, Oak\n• Palate: Citrus, Oak, Cinnamon, Almond, Cane\n• Finish: Light, Smooth, Short, Sweet","rating":6.0,"ratingRaw":"6"},{"id":36,"row":40,"name":"Havana Club Cuban Smoky","distillery":"Ronera San José","collection":"Canada","country":"Cuba","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Smoke, Honey, Vanilla, Oak, Plum, Pepper\n• Palate: Oak, Caramel, Fruit, Smoke, Spice\n• Finish: Smoky, Warm, Dry, Medium","rating":6.5,"ratingRaw":"6.5"},{"id":37,"row":41,"name":"Havana Club Selección de Maestros","distillery":"Ronera San José","collection":"Canada","country":"Cuba","base":"Molasses","proof":90,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Cocoa, Coffee, Tobacco, Caramel, Oak, Vanilla\n• Palate: Caramel, Oak, Spice, Nut, Leather, Pepper\n• Finish: Long, Warm, Dry, Balanced","rating":7.3,"ratingRaw":"7.3"},{"id":38,"row":42,"name":"Havana Club Añejo 3 Años","distillery":"Ronera Santa Cruz del Norte","collection":"Canada","country":"Cuba","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Cane, Citrus, Pear, Vanilla, Grass\n• Palate: Vanilla, Lime, Grass, Almond, Crisp\n• Finish: Crisp, Short, Clean, Dry","rating":5.1,"ratingRaw":"5.1"},{"id":39,"row":43,"name":"Ron Barceló Imperial","distillery":"Alcoholes Finos Dominicanos","collection":"USA","country":"Dominican Republic","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Toffee, Vanilla, Butterscotch, Oak, Nut, Caramel\n• Palate: Oak, Nut, Caramel, Fruit, Spice\n• Finish: Smooth, Dry, Medium, Warm","rating":7.0,"ratingRaw":"7"},{"id":40,"row":44,"name":"Brugal 1888 Doblemente Añejado","distillery":"Destilería Casa Brugal","collection":"USA","country":"Dominican Republic","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Caramel, Raisin, Oak, Sherry, Date, Vanilla\n• Palate: Sherry, Cocoa, Spice, Coffee, Peach, Oak\n• Finish: Long, Smooth, Dry, Warm","rating":7.1,"ratingRaw":"7.1"},{"id":41,"row":45,"name":"Planteray (Plantation) Isle of Fiji","distillery":"South Pacific Distilleries","collection":"USA","country":"Fiji","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Banana, Coconut, Mango, Vanilla, Ginger\n• Palate: Vanilla, Ginger, Pineapple, Pear, Caramel\n• Finish: Smooth, Fruity, Warm, Medium","rating":7.0,"ratingRaw":"7"},{"id":42,"row":46,"name":"Habitation Velier Renegade (2025 Release)","distillery":"Renegade Rum Distillery","collection":"USA","country":"Grenada","base":"Sugarcane Juice","proof":110,"distillation":"Pot","category":"Cane Pot Still Unaged","notes":"• Nose: Medicinal, Rubber, Herbal, Floral, Cane, Olive\n• Palate: Cane, Olive, Salty, Fermented, Pepper, Mint\n• Finish: Long, Herbal, Dry, Savory","rating":7.5,"ratingRaw":"7.5"},{"id":43,"row":47,"name":"Ron Zacapa Centenario No. 23","distillery":"Industrias Licoreras de Guatemala","collection":"USA","country":"Guatemala","base":"Virgin Sugarcane Honey","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Caramel, Vanilla, Honey, Raisin, Almond, Oak\n• Palate: Raisin, Nutmeg, Oak, Butterscotch, Cherry, Spice\n• Finish: Sweet, Smooth, Long, Warm","rating":7.5,"ratingRaw":"7.5"},{"id":44,"row":48,"name":"Ron Zacapa XO","distillery":"Industrias Licoreras de Guatemala","collection":"USA","country":"Guatemala","base":"Virgin Sugarcane Honey","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Cherry, Chocolate, Caramel, Raisin, Vanilla, Oak\n• Palate: Raisin, Vanilla, Oak, Cognac, Plum, Spice\n• Finish: Long, Sweet, Velvety, Rich","rating":8.0,"ratingRaw":"8"},{"id":45,"row":49,"name":"El Dorado 12 Year Old","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Vanilla, Raisin, Fruit, Honey, Oak\n• Palate: Fruit, Oak, Spice, Toffee, Banana, Cocoa\n• Finish: Smooth, Sweet, Long, Warm","rating":7.3,"ratingRaw":"7.3"},{"id":46,"row":50,"name":"El Dorado 15 Year Old","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":80,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Coffee, Almond, Caramel, Raisin, Plum, Leather\n• Palate: Raisin, Oak, Leather, Tobacco, Cocoa, Spice\n• Finish: Long, Dry, Smooth, Rich","rating":7.5,"ratingRaw":"7.5"},{"id":47,"row":51,"name":"El Dorado 21 Year Old","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":86,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Tobacco, Coffee, Toffee, Chocolate, Fig, Leather\n• Palate: Chocolate, Fig, Leather, Plum, Nut, Spice\n• Finish: Long, Smooth, Rich, Sweet","rating":7.6,"ratingRaw":"7.6"},{"id":48,"row":52,"name":"El Dorado 3 Year Old","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":80,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Vanilla, Coconut, Citrus, Cane, Almond\n• Palate: Caramel, Banana, Oak, Crisp, Honey\n• Finish: Clean, Light, Smooth, Short","rating":6.4,"ratingRaw":"6.4"},{"id":49,"row":53,"name":"El Dorado 5 Year Old","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Raisin, Smoke, Vanilla, Honey\n• Palate: Toffee, Coconut, Oak, Fruit, Spice\n• Finish: Warm, Sweet, Medium, Smooth","rating":6.0,"ratingRaw":"6"},{"id":50,"row":54,"name":"El Dorado 8 Year Old","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Tobacco, Toffee, Oak, Caramel, Raisin\n• Palate: Caramel, Fruit, Spice, Leather, Cocoa\n• Finish: Medium, Dry, Warm, Smooth","rating":6.8,"ratingRaw":"6.8"},{"id":51,"row":55,"name":"El Dorado LBI/DHE High Ester Blend","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":114,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Fig, Fruit, Spice, Caramel, Raisin, Oak\n• Palate: Caramel, Leather, Oak, Plum, Pepper, Cocoa\n• Finish: Long, Woody, Dry, Spicy","rating":8.6,"ratingRaw":"8.6"},{"id":52,"row":56,"name":"El Dorado PM/DHE High Ester Blend","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":103.4,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Leather, Plum, Licorice, Caramel, Oak, Fruit\n• Palate: Caramel, Wood, Fruit, Pencil, Chocolate, Spice\n• Finish: Warm, Chocolate, Prune, Long","rating":8.7,"ratingRaw":"8.7"},{"id":53,"row":57,"name":"Hamilton 151","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":151,"distillation":"Blend","category":"(6) Black Blended Overproof","notes":"• Nose: Molasses, Smoke, Coffee, Caramel, Char, Clove\n• Palate: Caramel, Char, Clove, Tobacco, Raisin, Pepper\n• Finish: Long, Hot, Smoky, Rich","rating":7.7,"ratingRaw":"7.7"},{"id":54,"row":58,"name":"Hamilton 86","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":86,"distillation":"Blend","category":"(5) Black Blended","notes":"• Nose: Molasses, Caramel, Banana, Toffee, Smoke, Oak\n• Palate: Toffee, Smoke, Oak, Vanilla, Clove, Raisin\n• Finish: Warm, Rich, Smooth, Long","rating":7.5,"ratingRaw":"7.5"},{"id":55,"row":59,"name":"Lemon Hart 151 Original Demerara","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":151,"distillation":"Blend","category":"(6) Black Blended Overproof","notes":"• Nose: Molasses, Smoke, Coffee, Caramel, Char, Vanilla\n• Palate: Caramel, Clove, Char, Toffee, Pepper, Cocoa\n• Finish: Long, Fiery, Smoky, Rich","rating":8.0,"ratingRaw":"8"},{"id":56,"row":60,"name":"Spinnaker Guyana MPM 2012","distillery":"Diamond Distillery","collection":"USA","country":"Guyana","base":"Molasses","proof":126.4,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Chestnut, Prune, Tobacco, Oak, Gingerbread, Raisin\n• Palate: Maple, Clove, Anise, Orange, Fruit, Marshmallow\n• Finish: Long, Woody, Warm, Rich","rating":null,"ratingRaw":"N/A"},{"id":57,"row":61,"name":"Hamilton 114 Navy Strength","distillery":"Diamond Distillery & Worthy Park","collection":"USA","country":"Guyana & Jamaica","base":"Molasses","proof":114,"distillation":"Blend","category":"(5) Black Blended","notes":"• Nose: Molasses, Banana, Smoke, Caramel, Funk, Oak\n• Palate: Caramel, Funk, Oak, Clove, Pineapple, Pepper\n• Finish: Long, Warm, Rich, Bold","rating":7.5,"ratingRaw":"7.5"},{"id":58,"row":62,"name":"Ten To One Five Origin Select","distillery":"Diamond Distillery, Trinidad Distillers Limited, West Indies Rum Distillery, Worthy Park Estate, & Alcoholes Finos Dominicanos","collection":"USA","country":"Guyana, Trinidad and Tobago, Barbados, Jamaica, & the Dominican Republic","base":"Molasses","proof":92,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Vanilla, Oak, Banana, Coconut, Almond\n• Palate: Banana, Coconut, Spice, Toffee, Fruit, Pepper\n• Finish: Warm, Dry, Smooth, Medium","rating":7.3,"ratingRaw":"7.3"},{"id":59,"row":63,"name":"Clairin Sajous (2025)","distillery":"Distillery Chelo","collection":"USA","country":"Haiti","base":"Sugarcane Juice","proof":110.3,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Olive, Citrus, Grass, Cane, Floral, Brine\n• Palate: Cane, Pepper, Brine, Herbal, Lemon, Mineral\n• Finish: Long, Mineral, Crisp, Earthy","rating":null,"ratingRaw":"N/A"},{"id":60,"row":64,"name":"Clairin Le Rocher (2021)","distillery":"Distillery Le Rocher","collection":"USA","country":"Haiti","base":"Sugar Cane Syrup","proof":99,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Smoke, Cane, Pepper, Citrus, Brine, Floral\n• Palate: Citrus, Herbal, Brine, Smoke, Cane, Spice\n• Finish: Long, Fiery, Savory, Clean","rating":8.2,"ratingRaw":"8.2"},{"id":61,"row":65,"name":"Rhum Barbancourt 5 Star (8 Year Old)","distillery":"Société du Rhum Barbancourt","collection":"USA","country":"Haiti","base":"Sugarcane Juice","proof":86,"distillation":"Column","category":"Cane Coffey Still Aged","notes":"• Nose: Vanilla, Apple, Oak, Cane, Honey, Cinnamon\n• Palate: Cane, Caramel, Pepper, Pear, Oak, Almond\n• Finish: Smooth, Warm, Long, Crisp","rating":7.0,"ratingRaw":"7"},{"id":62,"row":66,"name":"Camikara 8 Year Old","distillery":"Piccadily Distilleries","collection":"USA","country":"India","base":"Sugarcane Juice","proof":85.6,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Cherry, Vanilla, Caramel, Raspberry, Honey, Ginger\n• Palate: Raspberry, Toasted, Cane, Banana, Marshmallow, Oak\n• Finish: Short, Woody, Fruity, Spicy","rating":6.2,"ratingRaw":"6.2"},{"id":63,"row":67,"name":"Amrut Two Indies","distillery":"Amrut Distilleries Pvt. Ltd. & Others","collection":"USA","country":"India, Jamaica, Guyana, & Barbados","base":"Jaggery, Molasses","proof":85.6,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Banana, Coconut, Grass, Caramel, Jaggery\n• Palate: Caramel, Funk, Spice, Fruit, Cane\n• Finish: Medium, Warm, Smooth, Sweet","rating":7.0,"ratingRaw":"7"},{"id":64,"row":68,"name":"Batavia Arrack van Oosten","distillery":"Multiple","collection":"USA","country":"Indonesia","base":"Molasses, Malted Red Javanese Rice Cakes","proof":100,"distillation":"Pot","category":"Cane Pot Still Unaged","notes":"• Nose: Funk, Rice, Molasses, Smoke, Grass, Pepper\n• Palate: Grass, Smoke, Pepper, Banana, Brine, Earth\n• Finish: Long, Dry, Sharp, Intense","rating":null,"ratingRaw":"N/A"},{"id":65,"row":69,"name":"Appleton Estate 12 Year Old Rare Casks","distillery":"Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Orange, Caramel, Oak, Molasses, Nutmeg, Cocoa\n• Palate: Cocoa, Molasses, Nutmeg, Orange, Vanilla, Coffee\n• Finish: Long, Dry, Warm, Balanced","rating":7.6,"ratingRaw":"7.6"},{"id":66,"row":70,"name":"Appleton Estate 15 Year Old Black River Casks","distillery":"Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":86,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Orange, Almond, Oak, Vanilla, Coffee, Caramel\n• Palate: Vanilla, Coffee, Spice, Caramel, Cocoa, Nut\n• Finish: Long, Warm, Smooth, Rich","rating":7.9,"ratingRaw":"7.9"},{"id":67,"row":71,"name":"Appleton Estate 21 Year Old Nassau Valley Casks","distillery":"Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":86,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Orange, Coffee, Nutmeg, Cocoa, Almond, Oak\n• Palate: Cocoa, Vanilla, Oak, Caramel, Spice, Fruit\n• Finish: Long, Velvety, Smooth, Dry","rating":8.0,"ratingRaw":"8"},{"id":68,"row":72,"name":"Appleton Estate 8 Year Old Reserve","distillery":"Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Orange, Honey, Vanilla, Caramel, Oak, Spice\n• Palate: Caramel, Oak, Spice, Cocoa, Almond, Citrus\n• Finish: Smooth, Warm, Medium, Balanced","rating":7.5,"ratingRaw":"7.5"},{"id":69,"row":73,"name":"Appleton Estate Signature","distillery":"Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":80,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Citrus, Banana, Molasses, Orange, Caramel\n• Palate: Caramel, Orange, Oak, Vanilla, Nutmeg\n• Finish: Crisp, Warm, Short, Balanced","rating":6.9,"ratingRaw":"6.9"},{"id":70,"row":74,"name":"Monymusk Plantation Classic Gold","distillery":"Clarendon Distillery","collection":"USA","country":"Jamaica","base":"Molasses","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Banana, Oak, Caramel, Almond\n• Palate: Caramel, Almond, Spice, Honey, Citrus\n• Finish: Short, Smooth, Light, Sweet","rating":6.2,"ratingRaw":"6.2"},{"id":71,"row":75,"name":"Myers Original Dark","distillery":"Clarendon Distillery","collection":"USA","country":"Jamaica","base":"Molasses","proof":80,"distillation":"Blend","category":"(5) Black Blended","notes":"• Nose: Molasses, Smoke, Caramel, Coffee, Clove\n• Palate: Toffee, Coffee, Clove, Licorice, Nutmeg\n• Finish: Medium, Sweet, Warm, Dark","rating":6.0,"ratingRaw":"6"},{"id":72,"row":76,"name":"Planteray (Plantation) Xaymaca Special Dry","distillery":"Clarendon Distillery & Long Pond Distillery","collection":"USA","country":"Jamaica","base":"Molasses","proof":86,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Banana, Pineapple, Vanilla, Funk, Clove, Oak\n• Palate: Funk, Clove, Oak, Banana, Caramel, Pepper\n• Finish: Dry, Crisp, Long, Spicy","rating":7.0,"ratingRaw":"7"},{"id":73,"row":77,"name":"Rum Fire Jamaican White Overproof","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":126,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Banana, Pineapple, Glue, Mango, Citrus, Funk\n• Palate: Mango, Esters, Pepper, Banana, Brine, Cane\n• Finish: Long, Hot, Funky, Intense","rating":8.0,"ratingRaw":"8"},{"id":74,"row":78,"name":"Spinnaker Jamaica LFCH 2016","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":122.4,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Banana, Vanilla, Mango, Lime, Oak, Fruit\n• Palate: Plantain, Pineapple, Ginger, Blueberry, Mint, Lemongrass\n• Finish: Long, Briny, Tropical, Complex","rating":null,"ratingRaw":"N/A"},{"id":75,"row":79,"name":"Hampden Estate 1753","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":92,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Banana, Pineapple, Vanilla, Mango, Esters, Oak\n• Palate: Funk, Mango, Oak, Caramel, Citrus, Pepper\n• Finish: Long, Fruity, Warm, Balanced","rating":8.0,"ratingRaw":"8"},{"id":76,"row":80,"name":"Hampden Estate 8 YO","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":92,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Pineapple, Banana, Vanilla, Mango, Caramel, Oak\n• Palate: Mango, Funk, Oak, Honey, Spice, Citrus\n• Finish: Long, Warm, Fruity, Complex","rating":8.0,"ratingRaw":"8"},{"id":77,"row":81,"name":"Hampden Estate Great House Distillery Edition 2025","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":114,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Pineapple, Banana, Esters, Funk, Oak, Mango\n• Palate: Funk, Vanilla, Oak, Pineapple, Spice, Citrus\n• Finish: Long, Intense, Fruity, Dry","rating":8.5,"ratingRaw":"8.5"},{"id":78,"row":82,"name":"Hampden Estate HLCF Classic","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":120,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Banana, Pineapple, Glue, Mango, Esters, Oak\n• Palate: Mango, Funk, Oak, Vanilla, Pepper, Citrus\n• Finish: Long, Potent, Funky, Warm","rating":8.3,"ratingRaw":"8.3"},{"id":79,"row":83,"name":"Hampden Estate Pagos (Batch 3)","distillery":"Hampden Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":104,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Sherry, Pineapple, Banana, Raisin, Fig, Funk\n• Palate: Raisin, Funk, Chocolate, Pineapple, Oak, Spice\n• Finish: Long, Rich, Fruity, Dry","rating":8.3,"ratingRaw":"8.3"},{"id":80,"row":84,"name":"Papalin 5 Year Old Jamaica High Ester","distillery":"Hampden Estate & Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":114,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Banana, Pineapple, Vanilla, Funk, Mango, Oak\n• Palate: Funk, Oak, Spice, Caramel, Citrus, Pepper\n• Finish: Long, Warm, Complex, Fruity","rating":8.0,"ratingRaw":"8"},{"id":81,"row":85,"name":"Holmes Cay ITP Jamaica 2007","distillery":"Long Pond Distillery","collection":"USA","country":"Jamaica","base":"Molasses","proof":112,"distillation":"Pot","category":"Pot Still Long Aged","notes":"• Nose: Pineapple, Glue, Oak, Banana, Smoke, Vanilla\n• Palate: Banana, Funk, Smoke, Caramel, Citrus, Spice\n• Finish: Long, Dry, Oaky, Intense","rating":8.4,"ratingRaw":"8.4"},{"id":82,"row":86,"name":"Coruba Jamaican Rum","distillery":"New Yarmouth Distillery  & Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":80,"distillation":"Blend","category":"(5) Black Blended","notes":"• Nose: Molasses, Caramel, Banana, Allspice, Smoke\n• Palate: Toffee, Allspice, Smoke, Clove, Coffee\n• Finish: Medium, Smooth, Warm, Rich","rating":6.5,"ratingRaw":"6.5"},{"id":83,"row":87,"name":"Wray & Nephew White Overproof","distillery":"New Yarmouth Distillery & Appleton Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":126,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Banana, Pineapple, Citrus, Funk, Lime, Cane\n• Palate: Funk, Pepper, Lime, Banana, Esters, Grass\n• Finish: Long, Hot, Crisp, Intense","rating":7.5,"ratingRaw":"7.5"},{"id":84,"row":88,"name":"Doctor Bird Catcher's Rye Finish (Chip's Liquor Private Barrel)","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":118.4,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Rye, Banana, Oak, Caramel, Vanilla, Spice\n• Palate: Funk, Spice, Caramel, Pepper, Pineapple, Oak\n• Finish: Long, Warm, Spicy, Bold","rating":null,"ratingRaw":"N/A"},{"id":85,"row":89,"name":"Doctor Bird Jamaican Rum","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":100,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Banana, Pineapple, Cherry, Funk, Moscatel, Caramel\n• Palate: Moscatel, Funk, Caramel, Banana, Raisin, Oak\n• Finish: Long, Fruity, Rich, Sweet","rating":7.7,"ratingRaw":"7.7"},{"id":86,"row":90,"name":"Hamilton Jamaican Pot Still Black","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":93,"distillation":"Pot","category":"Black Pot Still","notes":"• Nose: Molasses, Banana, Smoke, Caramel, Funk, Clove\n• Palate: Caramel, Funk, Clove, Pineapple, Coffee, Oak\n• Finish: Warm, Rich, Long, Bold","rating":7.8,"ratingRaw":"7.8"},{"id":87,"row":91,"name":"Hamilton Jamaican Pot Still Gold","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":93,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Banana, Funk, Citrus, Pineapple, Cane, Pepper\n• Palate: Pineapple, Pepper, Cane, Mango, Esters, Lime\n• Finish: Crisp, Warm, Funky, Long","rating":7.0,"ratingRaw":"7"},{"id":88,"row":92,"name":"Smith & Cross Traditional Jamaica Rum","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":114,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Banana, Glue, Smoke, Funk, Pineapple, Oak\n• Palate: Funk, Pineapple, Oak, Clove, Caramel, Pepper\n• Finish: Long, Fiery, Intense, Dry","rating":7.8,"ratingRaw":"7.8"},{"id":89,"row":93,"name":"Spinnaker Jamaica WPM 2015","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":115.6,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Pine, Ginger, Banana, Floral, Pepper, Guava\n• Palate: Guava, Mango, Orange, Currant, Menthol, Apple\n• Finish: Long, Crisp, Tropical, Herbal","rating":null,"ratingRaw":"N/A"},{"id":90,"row":94,"name":"Worthy Park 109","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":109,"distillation":"Pot","category":"Black Pot Still","notes":"• Nose: Molasses, Banana, Smoke, Caramel, Funk, Clove\n• Palate: Caramel, Funk, Clove, Coffee, Pineapple, Char\n• Finish: Long, Warm, Rich, Bold","rating":7.5,"ratingRaw":"7.5"},{"id":91,"row":95,"name":"Worthy Park 9th Floor Cane Juice","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Sugarcane Juice","proof":108,"distillation":"Pot","category":"Cane Pot Still Unaged","notes":"• Nose: Cane, Grass, Citrus, Banana, Floral, Mineral\n• Palate: Banana, Pepper, Mineral, Lime, Herbal, Crisp\n• Finish: Crisp, Herbal, Long, Bright","rating":8.2,"ratingRaw":"8.2"},{"id":92,"row":96,"name":"Worthy Park Overproof","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses, Sugarcane Juice","proof":126,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Banana, Cane, Lime, Pineapple, Funk, Grass\n• Palate: Pineapple, Funk, Pepper, Citrus, Esters, Cane\n• Finish: Long, Hot, Crisp, Intense","rating":8.0,"ratingRaw":"8"},{"id":93,"row":97,"name":"Worthy Park Select","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":80,"distillation":"Pot","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Banana, Vanilla, Caramel, Oak, Fruit, Almond\n• Palate: Fruit, Oak, Spice, Honey, Citrus, Toffee\n• Finish: Smooth, Dry, Medium, Warm","rating":6.8,"ratingRaw":"6.8"},{"id":94,"row":98,"name":"Worthy Park Silver","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":80,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Banana, Citrus, Cane, Pear, Floral\n• Palate: Pear, Pepper, Clean, Pineapple, Lime\n• Finish: Crisp, Light, Short, Bright","rating":6.7,"ratingRaw":"6.7"},{"id":95,"row":99,"name":"Worthy Park Single Estate 2006 Aged 12 Years","distillery":"Worthy Park Estate","collection":"USA","country":"Jamaica","base":"Molasses","proof":112,"distillation":"Pot","category":"Pot Still Aged","notes":"• Nose: Banana, Vanilla, Oak, Mango, Caramel, Tobacco\n• Palate: Mango, Caramel, Tobacco, Oak, Spice, Pineapple\n• Finish: Long, Warm, Rich, Balanced","rating":8.5,"ratingRaw":"8.5"},{"id":96,"row":100,"name":"Rum Artesanal New Yarmouth 1994 Cask #205 (31 Year Old)","distillery":"New Yarmouth Distillery","collection":"USA","country":"Jamaica","base":"Molasses","proof":133,"distillation":"Column","category":"Column Still Long Aged","notes":"• Nose: Vanilla, Caramel, Raisin, Oak, Prune, Glue\n• Palate: Chocolate, Oak, Fruit, Caramel, Coffee, Leather\n• Finish: Long, Coffee, Woody, Warm","rating":8.9,"ratingRaw":"8.9"},{"id":97,"row":101,"name":"Denizen Merchant’s Reserve","distillery":"Worthy Park Estate, Hampden Estate, New Yarmouth Distillery, Clarendon Distillery, & Le Galion Distillery","collection":"USA","country":"Jamaica & Martinique","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Banana, Caramel, Smoke, Funk, Citrus, Vanilla\n• Palate: Funk, Citrus, Spice, Caramel, Oak, Pineapple\n• Finish: Warm, Balanced, Long, Dry","rating":7.0,"ratingRaw":"7"},{"id":98,"row":102,"name":"Ten To One Caribbean White Rum","distillery":"Worthy Park Estate & Alcoholes Finos Dominicanos","collection":"USA","country":"Jamaica & the Dominican Republic","base":"Molasses, Sugarcane Juice","proof":90,"distillation":"Blend","category":"Blended Unaged","notes":"• Nose: Banana, Cane, Citrus, Pineapple, Vanilla\n• Palate: Pineapple, Vanilla, Crisp, Pear, Coconut\n• Finish: Clean, Bright, Smooth, Short","rating":7.5,"ratingRaw":"7.5"},{"id":99,"row":103,"name":"Hamilton Forbidden Island 20th Anniversary Kapu Blend","distillery":"Worthy Park Estate, Diamond Distillery,  & Trinidad Distillers Ltd.","collection":"USA","country":"Jamaica, Guyana, & Trinidad and Tobago","base":"Molasses","proof":85,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Caramel, Banana, Smoke, Molasses, Citrus, Oak\n• Palate: Molasses, Citrus, Spice, Caramel, Funk, Oak\n• Finish: Warm, Balanced, Smooth, Medium","rating":null,"ratingRaw":"N/A"},{"id":100,"row":104,"name":"Hamilton The Breezeway Blend","distillery":"Worthy Park Estate, Diamond Distillery,  & Others in Trinidad & the Dominican Republic","collection":"USA","country":"Jamaica, Guyana, Trinidad and Tobago, & the Dominican Republic","base":"Molasses","proof":85,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Banana, Citrus, Vanilla, Pineapple, Cane\n• Palate: Pineapple, Caramel, Spice, Lime, Oak\n• Finish: Crisp, Light, Smooth, Balanced","rating":7.5,"ratingRaw":"7.5"},{"id":101,"row":105,"name":"Spinnaker Ghost Meridian","distillery":"Worthy Park Estate, Rum Central, & Licores Veracruz","collection":"In Transit","country":"Jamaica, USA, & Mexico","base":"Molasses, Virgin Sugarcane Honey","proof":89,"distillation":"Pot","category":"Pot Still Unaged","notes":"• Nose: Banana, Melon, Candy, Strawberry, Cane\n• Palate: Strawberry, Lime, Cane, Fruit, Crisp\n• Finish: Mineral, Clean, Light, Bright","rating":null,"ratingRaw":"N/A"},{"id":102,"row":106,"name":"Rhum Clément 15 Year Old Gran Reserve","distillery":"Fonds-Préville Distillery","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":84,"distillation":"Column","category":"Cane AOC Martinique Rhum Agricole Long Aged","notes":"• Nose: Oak, Vanilla, Fruit, Tobacco, Leather, Fig\n• Palate: Tobacco, Leather, Spice, Caramel, Cocoa, Oak\n• Finish: Long, Dry, Warm, Elegant","rating":8.1,"ratingRaw":"8.1"},{"id":103,"row":107,"name":"Rhum Clément Agricole Blanc","distillery":"Fonds-Préville Distillery","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":80,"distillation":"Column","category":"(7) Cane AOC Martinique Rhum Agricole Blanc","notes":"• Nose: Cane, Grass, Lime, Citrus, Floral, Pepper\n• Palate: Citrus, Pepper, Floral, Cane, Mineral, Crisp\n• Finish: Crisp, Mineral, Clean, Bright","rating":6.9,"ratingRaw":"6.9"},{"id":104,"row":108,"name":"Rhum J.M Terroir Volcanique","distillery":"Fonds-Préville Distillery","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":86,"distillation":"Column","category":"(8) Cane AOC Martinique Rhum Agricole Vieux","notes":"• Nose: Smoke, Oak, Cane, Spice, Nutmeg, Char\n• Palate: Spice, Nutmeg, Caramel, Oak, Pepper, Smoke\n• Finish: Warm, Earthy, Long, Dry","rating":7.5,"ratingRaw":"7.5"},{"id":105,"row":109,"name":"Rhum J.M V.S.O.P.","distillery":"Fonds-Préville Distillery","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":86,"distillation":"Column","category":"(8) Cane AOC Martinique Rhum Agricole Vieux","notes":"• Nose: Vanilla, Cinnamon, Cane, Oak, Honey, Ginger\n• Palate: Oak, Honey, Spice, Caramel, Fruit, Pepper\n• Finish: Long, Smooth, Warm, Balanced","rating":7.7,"ratingRaw":"7.7"},{"id":106,"row":110,"name":"Neisson L'Esprit","distillery":"Distillerie Neisson","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":140,"distillation":"Column","category":"(7) Cane AOC Martinique Rhum Agricole Blanc","notes":"• Nose: Cane, Citrus, Floral, Lime, Grass, Pepper\n• Palate: Lime, Pepper, Grass, Cane, Mineral, Fruit\n• Finish: Long, Clean, Fiery, Bright","rating":8.7,"ratingRaw":"8.7"},{"id":107,"row":111,"name":"Neisson Organic Rhum","distillery":"Distillerie Neisson","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":105,"distillation":"Column","category":"(7) Cane AOC Martinique Rhum Agricole Blanc","notes":"• Nose: Cane, Grass, Pear, Citrus, Floral, Herbal\n• Palate: Citrus, Herbal, Pepper, Cane, Lime, Mineral\n• Finish: Crisp, Mineral, Clean, Long","rating":8.4,"ratingRaw":"8.4"},{"id":108,"row":112,"name":"Rhum J.M Blanc 50","distillery":"Fonds-Préville Distillery","collection":"USA","country":"Martinique","base":"Sugarcane Juice","proof":100,"distillation":"Column","category":"(7) Cane AOC Martinique Rhum Agricole Blanc","notes":"• Nose: Cane, Lime, Floral, Grass, Citrus, Pepper\n• Palate: Grass, Pepper, Citrus, Cane, Mineral, Crisp\n• Finish: Clean, Bright, Long, Fresh","rating":7.4,"ratingRaw":"7.4"},{"id":109,"row":113,"name":"Uruapan Charanda Blanco Single Blended","distillery":"Casa Tarasco Spirits","collection":"USA","country":"Mexico","base":"Sugarcane Juice, Molasses","proof":92,"distillation":"Pot","category":"Cane Pot Still Unaged","notes":"• Nose: Cane, Brine, Citrus, Olive, Grass, Mineral\n• Palate: Olive, Pepper, Grass, Cane, Lime, Salty\n• Finish: Crisp, Mineral, Clean, Earthy","rating":7.5,"ratingRaw":"7.5"},{"id":110,"row":114,"name":"Alambique Serrano “Altos Ésteres” 2nd Edition","distillery":"Destilería Krassel","collection":"USA","country":"Mexico","base":"Sugarcane Juice","proof":127.8,"distillation":"Pot","category":"Cane Pot Still Unaged","notes":"• Nose: Esters, Olive, Cane, Brine, Citrus, Funk\n• Palate: Citrus, Brine, Funk, Cane, Pepper, Herbal\n• Finish: Long, Intense, Savory, Fiery","rating":4.0,"ratingRaw":"4"},{"id":111,"row":115,"name":"Alambique Serrano “Cartier 30” 4th Edition","distillery":"Destilería Krassel","collection":"USA","country":"Mexico","base":"Sugarcane Juice","proof":138,"distillation":"Column","category":"Cane Column Still Unaged","notes":"• Nose: Cinnamon, Lemongrass, Orange, Citronella, Herbal, Clove\n• Palate: Clove, Maple, Honey, Orange, Silky, Spice\n• Finish: Long, Silky, Citrus, Warm","rating":7.7,"ratingRaw":"7.7"},{"id":112,"row":116,"name":"Alambique Serrano 3 Años 2nd Edition","distillery":"Destilería Krassel","collection":"USA","country":"Mexico","base":"Sugarcane Juice","proof":92.8,"distillation":"Blend","category":"Cane Blended Aged","notes":"• Nose: Caramel, Cane, Oak, Citrus, Vanilla, Spice\n• Palate: Citrus, Spice, Vanilla, Oak, Honey, Pepper\n• Finish: Warm, Dry, Long, Balanced","rating":null,"ratingRaw":"N/A"},{"id":113,"row":117,"name":"Alambique Serrano 3 Años Single Cask #144 (2025)","distillery":"Destilería Krassel","collection":"USA","country":"Mexico","base":"Sugarcane Juice","proof":133,"distillation":"Pot","category":"Cane Pot Still Aged","notes":"• Nose: Caramel, Fruit, Oak, Cane, Citrus, Vanilla\n• Palate: Cane, Spice, Citrus, Caramel, Oak, Pepper\n• Finish: Long, Hot, Woody, Dry","rating":4.7,"ratingRaw":"4.7"},{"id":114,"row":118,"name":"Flor de Caña Añejo Clásico 5","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Caramel, Vanilla, Almond, Oak, Honey\n• Palate: Oak, Nut, Toffee, Vanilla, Spice\n• Finish: Smooth, Dry, Medium, Light","rating":6.3,"ratingRaw":"6.3"},{"id":115,"row":119,"name":"Flor de Caña Añejo Oro 4 Años","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Vanilla, Caramel, Banana, Citrus, Oak\n• Palate: Citrus, Oak, Crisp, Honey, Almond\n• Finish: Light, Clean, Smooth, Short","rating":6.4,"ratingRaw":"6.4"},{"id":116,"row":120,"name":"Flor de Caña Centenario 12 Años","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Vanilla, Apple, Oak, Caramel, Nut, Honey\n• Palate: Caramel, Nut, Spice, Oak, Cocoa, Pepper\n• Finish: Medium, Dry, Smooth, Warm","rating":7.0,"ratingRaw":"7"},{"id":117,"row":121,"name":"Flor de Caña Centenario 18 Años","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Long Aged","notes":"• Nose: Cocoa, Caramel, Oak, Vanilla, Almond, Hazelnut\n• Palate: Vanilla, Nut, Spice, Oak, Coffee, Fruit\n• Finish: Long, Smooth, Dry, Warm","rating":7.4,"ratingRaw":"7.4"},{"id":118,"row":122,"name":"Flor de Caña Centenario 25 Años","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Long Aged","notes":"• Nose: Vanilla, Almond, Cocoa, Caramel, Oak, Fruit\n• Palate: Caramel, Oak, Fruit, Coffee, Spice, Nut\n• Finish: Long, Velvety, Smooth, Dry","rating":7.4,"ratingRaw":"7.4"},{"id":119,"row":123,"name":"Flor de Caña Extra Seco 4 Años","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Almond, Citrus, Vanilla, Coconut, Cane\n• Palate: Coconut, Crisp, Light, Lime, Almond\n• Finish: Clean, Dry, Short, Light","rating":6.5,"ratingRaw":"6.5"},{"id":120,"row":124,"name":"Flor de Caña Gran Reserva 7 Años","distillery":"Compañía Licorera de Nicaragua","collection":"USA","country":"Nicaragua","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Honey, Vanilla, Oak, Caramel, Almond\n• Palate: Caramel, Toast, Spice, Oak, Nut\n• Finish: Smooth, Dry, Medium, Warm","rating":6.0,"ratingRaw":"6"},{"id":121,"row":125,"name":"Grander Rum The Oaks (Brewzle Pick)","distillery":"Las Cabras Distillery","collection":"USA","country":"Panama","base":"Molasses","proof":109.6,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Oak, Vanilla, Honey, Caramel, Spice, Fruit\n• Palate: Caramel, Cinnamon, Fruit, Butterscotch, Wood, Pepper\n• Finish: Long, Warm, Smooth, Rich","rating":null,"ratingRaw":"N/A"},{"id":122,"row":126,"name":"SelvaRey White","distillery":"Las Cabras Distillery","collection":"USA","country":"Panama","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Coconut, Pineapple, Vanilla, Cream, Citrus\n• Palate: Cream, Cane, Citrus, Coconut, Smooth\n• Finish: Smooth, Sweet, Light, Clean","rating":5.4,"ratingRaw":"5.4"},{"id":123,"row":127,"name":"Facundo Exquisito","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Caramel, Vanilla, Raisin, Sherry, Oak, Almond\n• Palate: Sherry, Oak, Almond, Cocoa, Honey, Fruit\n• Finish: Smooth, Warm, Long, Balanced","rating":7.9,"ratingRaw":"7.9"},{"id":124,"row":128,"name":"Bacardi Black","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Black Column Still","notes":"• Nose: Molasses, Smoke, Vanilla, Caramel, Oak\n• Palate: Caramel, Licorice, Oak, Coffee, Spice\n• Finish: Short, Warm, Sweet, Dark","rating":5.1,"ratingRaw":"5.1"},{"id":125,"row":129,"name":"Bacardi Gold","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Vanilla, Caramel, Almond, Apricot, Oak\n• Palate: Apricot, Banana, Oak, Honey, Almond\n• Finish: Smooth, Light, Short, Sweet","rating":5.0,"ratingRaw":"5"},{"id":126,"row":130,"name":"Bacardi Gran Reserva Diez","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Vanilla, Caramel, Banana, Pear, Oak\n• Palate: Oak, Pear, Spice, Honey, Almond\n• Finish: Smooth, Warm, Medium, Balanced","rating":7.1,"ratingRaw":"7.1"},{"id":127,"row":131,"name":"Bacardí Reserva Ocho","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Plum, Vanilla, Nutmeg, Caramel, Oak, Fig\n• Palate: Oak, Caramel, Fruit, Butterscotch, Spice, Nut\n• Finish: Long, Smooth, Warm, Rich","rating":7.0,"ratingRaw":"7"},{"id":128,"row":132,"name":"Bacardí Reserva Ocho Sevillian Orange Cask Finish","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":90,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Orange, Vanilla, Oak, Citrus, Caramel, Spice\n• Palate: Citrus, Caramel, Spice, Orange, Honey, Oak\n• Finish: Warm, Smooth, Medium, Fruity","rating":7.0,"ratingRaw":"7"},{"id":129,"row":133,"name":"Bacardi Superior","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Almond, Lime, Vanilla, Citrus, Cane\n• Palate: Crisp, Clean, Light, Lime, Pepper\n• Finish: Dry, Short, Clean, Light","rating":4.0,"ratingRaw":"4"},{"id":130,"row":134,"name":"Havana Club Añejo Blanco","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Citrus, Almond, Vanilla, Cane, Lime\n• Palate: Cane, Crisp, Light, Almond, Pepper\n• Finish: Clean, Dry, Short, Light","rating":5.0,"ratingRaw":"5"},{"id":131,"row":135,"name":"Havana Club Añejo Clásico","distillery":"Casa Bacardí","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Caramel, Vanilla, Almond, Oak, Citrus\n• Palate: Oak, Citrus, Banana, Honey, Vanilla\n• Finish: Smooth, Light, Short, Clean","rating":6.5,"ratingRaw":"6.5"},{"id":132,"row":136,"name":"Don Q 151","distillery":"Destilería Serrallés","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":151,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Cane, Citrus, Oak, Vanilla, Pepper\n• Palate: Vanilla, Caramel, Pepper, Heat, Oak\n• Finish: Long, Hot, Dry, Fiery","rating":7.0,"ratingRaw":"7"},{"id":133,"row":137,"name":"Don Q Crystal","distillery":"Destilería Serrallés","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Citrus, Vanilla, Almond, Cane, Lime\n• Palate: Clean, Crisp, Light, Almond, Citrus\n• Finish: Dry, Short, Clean, Light","rating":6.2,"ratingRaw":"6.2"},{"id":134,"row":138,"name":"Don Q Double Cask Finish Cognac","distillery":"Destilería Serrallés","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":99.1,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Cognac, Raisin, Vanilla, Oak, Fig, Caramel\n• Palate: Caramel, Oak, Spice, Grape, Honey, Vanilla\n• Finish: Long, Warm, Smooth, Rich","rating":7.5,"ratingRaw":"7.5"},{"id":135,"row":139,"name":"Don Q Gold","distillery":"Destilería Serrallés","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Vanilla, Caramel, Citrus, Oak, Almond\n• Palate: Oak, Almond, Crisp, Honey, Vanilla\n• Finish: Clean, Light, Smooth, Short","rating":6.2,"ratingRaw":"6.2"},{"id":136,"row":140,"name":"Ron del Barrilito 3 Star","distillery":"Edmundo B. Fernández Inc.","collection":"USA","country":"Puerto Rico","base":"Molasses","proof":86,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Vanilla, Almond, Raisin, Caramel, Cherry, Oak\n• Palate: Caramel, Cherry, Oak, Plum, Nut, Spice\n• Finish: Long, Smooth, Warm, Balanced","rating":7.0,"ratingRaw":"7"},{"id":137,"row":141,"name":"Black Tot Master Blender's Reserve 2025","distillery":"Multiple","collection":"USA","country":"Regional Blend","base":"Molasses","proof":109,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Caramel, Fruit, Smoke, Chocolate, Oak, Spice\n• Palate: Chocolate, Oak, Spice, Coffee, Raisin, Leather\n• Finish: Long, Rich, Warm, Complex","rating":8.5,"ratingRaw":"8.5"},{"id":138,"row":142,"name":"Holmes Cay Savanna Réunion Island Grand Arôme Rum","distillery":"Distillerie de Savanna","collection":"USA","country":"Réunion Island","base":"Molasses","proof":115,"distillation":"Column","category":"Column Still Unaged","notes":"• Nose: Olive, Pineapple, Esters, Brine, Citrus, Funk\n• Palate: Brine, Funk, Banana, Olive, Pepper, Pineapple\n• Finish: Long, Intense, Savory, Fiery","rating":7.9,"ratingRaw":"7.9"},{"id":139,"row":143,"name":"Cruzan Aged Dark Rum","distillery":"Cruzan Rum Distillery","collection":"USA","country":"Saint Croix","base":"Molasses","proof":80,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Caramel, Vanilla, Oak, Almond, Honey\n• Palate: Toffee, Almond, Light, Vanilla, Oak\n• Finish: Smooth, Short, Light, Sweet","rating":6.4,"ratingRaw":"6.4"},{"id":140,"row":144,"name":"Cruzan Estate Diamond Black Strap","distillery":"Cruzan Rum Distillery","collection":"USA","country":"Saint Croix","base":"Molasses","proof":80,"distillation":"Column","category":"(5) Black Blended","notes":"• Nose: Molasses, Coffee, Smoke, Caramel, Licorice\n• Palate: Caramel, Licorice, Char, Coffee, Clove\n• Finish: Sweet, Heavy, Warm, Dark","rating":7.0,"ratingRaw":"7"},{"id":141,"row":145,"name":"Chairman’s Reserve Legacy","distillery":"St. Lucia Distillers","collection":"USA","country":"Saint Lucia","base":"Molasses, Sugarcane Juice","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Vanilla, Banana, Oak, Caramel, Raisin, Cane\n• Palate: Caramel, Raisin, Spice, Oak, Fruit, Honey\n• Finish: Warm, Balanced, Long, Smooth","rating":7.5,"ratingRaw":"7.5"},{"id":142,"row":146,"name":"Velier Caroni 39th Release (The Last) Heavy Trinidad Rum 1996","distillery":"Caroni Distillery","collection":"In Transit","country":"Trinidad and Tobago","base":"Molasses","proof":123.8,"distillation":"Column","category":"Column Still Long Aged","notes":"• Nose: Tar, Rubber, Diesel, Leather, Smoke, Oak\n• Palate: Leather, Oak, Smoke, Tar, Fruit, Spice\n• Finish: Long, Oily, Intense, Dry","rating":9.4,"ratingRaw":"9.4"},{"id":143,"row":147,"name":"The Scarlet Ibis","distillery":"Trinidad Distillers Ltd.","collection":"USA","country":"Trinidad and Tobago","base":"Molasses","proof":98,"distillation":"Column","category":"Column Still Lightly Aged","notes":"• Nose: Vanilla, Citrus, Caramel, Banana, Oak, Spice\n• Palate: Banana, Oak, Spice, Caramel, Pepper, Citrus\n• Finish: Warm, Dry, Long, Bold","rating":7.0,"ratingRaw":"7"},{"id":144,"row":148,"name":"Zaya Gran Reserva","distillery":"Trinidad Distillers Ltd.","collection":"USA","country":"Trinidad and Tobago","base":"Molasses","proof":80,"distillation":"Column","category":"(4) Column Still Aged","notes":"• Nose: Vanilla, Caramel, Cocoa, Cherry, Oak, Spice\n• Palate: Cherry, Oak, Spice, Vanilla, Toffee, Fruit\n• Finish: Sweet, Smooth, Warm, Long","rating":7.5,"ratingRaw":"7.5"},{"id":145,"row":149,"name":"Planteray (Plantation) Trinidad 2003 (Vintage Collection No. 3: Terravera / One-Time Limited Edition)","distillery":"Trinidad Distillers Ltd.","collection":"USA","country":"Trinidad and Tobago","base":"Molasses","proof":95.6,"distillation":"Column","category":"Column Still Long Aged","notes":"• Nose: Vanilla, Peach, Oak, Caramel, Coconut, Fruit\n• Palate: Caramel, Coconut, Spice, Peach, Oak, Honey\n• Finish: Long, Fruity, Warm, Balanced","rating":8.4,"ratingRaw":"8.4"},{"id":146,"row":150,"name":"The Kraken Black Spiced","distillery":"MGP Distillery","collection":"In Memoriam","country":"USA","base":"Molasses","proof":94,"distillation":"Column","category":"Flavored/Infused Rum","notes":"• Nose: Vanilla, Cinnamon, Clove, Caramel, Ginger\n• Palate: Caramel, Ginger, Nutmeg, Clove, Vanilla\n• Finish: Sweet, Spicy, Warm, Smooth","rating":6.0,"ratingRaw":"6"},{"id":147,"row":151,"name":"Papa’s Pilar Sherry Cask Finish","distillery":"Papa’s Pilar Distillery","collection":"USA","country":"USA","base":"Molasses","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Sherry, Vanilla, Cocoa, Caramel, Orange, Oak\n• Palate: Caramel, Orange, Oak, Sherry, Spice, Almond\n• Finish: Smooth, Sweet, Warm, Rich","rating":7.5,"ratingRaw":"7.5"},{"id":148,"row":152,"name":"New England Reserve","distillery":"Privateer Rum Distillery","collection":"USA","country":"USA","base":"Molasses","proof":90,"distillation":"Pot, Hybrid","category":"(2) Blended Lightly Aged","notes":"• Nose: Caramel, Vanilla, Oak, Fruit, Spice, Honey\n• Palate: Fruit, Spice, Cocoa, Caramel, Oak, Almond\n• Finish: Warm, Dry, Long, Balanced","rating":7.9,"ratingRaw":"7.9"},{"id":149,"row":153,"name":"The Queen's Share","distillery":"Privateer Rum Distillery","collection":"USA","country":"USA","base":"Molasses","proof":111.6,"distillation":"Pot, Hybrid","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Vanilla, Banana, Oak, Caramel, Apricot, Spice\n• Palate: Caramel, Apricot, Spice, Oak, Fruit, Pepper\n• Finish: Long, Dry, Warm, Bold","rating":7.4,"ratingRaw":"7.4"},{"id":150,"row":154,"name":"True American Bottled-in-Bond","distillery":"Privateer Rum Distillery","collection":"USA","country":"USA","base":"Molasses","proof":100,"distillation":"Pot, Hybrid","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Caramel, Vanilla, Oak, Fruit, Spice, Honey\n• Palate: Fruit, Spice, Almond, Caramel, Oak, Pepper\n• Finish: Warm, Dry, Long, Smooth","rating":null,"ratingRaw":"N/A"},{"id":151,"row":155,"name":"Seven Three Black Pearl (Brewzle Pick)","distillery":"Seven Three Distillery","collection":"USA","country":"USA","base":"Molasses, Raw Sugar","proof":104.2,"distillation":"Pot, Hybrid","category":"(1) Pot Still Lightly Aged","notes":"• Nose: Molasses, Vanilla, Oak, Caramel, Banana, Spice\n• Palate: Caramel, Banana, Spice, Oak, Fruit, Pepper\n• Finish: Warm, Crisp, Medium, Bold","rating":null,"ratingRaw":"N/A"},{"id":152,"row":156,"name":"Pampero Aniversario (Reserva Exclusiva)","distillery":"Complejo Industrial Licorero del Centro","collection":"USA","country":"Venezuela","base":"Molasses","proof":80,"distillation":"Column","category":"(5) Black Blended","notes":"• Nose: Caramel, Raisin, Vanilla, Leather, Cocoa, Oak\n• Palate: Leather, Cocoa, Oak, Raisin, Vanilla, Spice\n• Finish: Warm, Sweet, Smooth, Rich","rating":6.9,"ratingRaw":"6.9"},{"id":153,"row":157,"name":"Diplomatico Mantuano","distillery":"Destilerías Unidas S.A.","collection":"USA","country":"Venezuela","base":"Molasses, Virgin Sugarcane Honey","proof":80,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Caramel, Plum, Vanilla, Oak, Fruit, Honey\n• Palate: Fruit, Oak, Spice, Caramel, Cocoa, Nut\n• Finish: Smooth, Balanced, Warm, Medium","rating":7.0,"ratingRaw":"7"},{"id":154,"row":158,"name":"Diplomatico Planas","distillery":"Destilerías Unidas S.A.","collection":"USA","country":"Venezuela","base":"Molasses, Virgin Sugarcane Honey","proof":94,"distillation":"Blend","category":"(2) Blended Lightly Aged","notes":"• Nose: Coconut, Vanilla, Cream, Almond, Citrus\n• Palate: Almond, Citrus, Crisp, Coconut, Vanilla\n• Finish: Clean, Smooth, Light, Dry","rating":6.6,"ratingRaw":"6.6"},{"id":155,"row":159,"name":"Diplomático Reserva Exclusiva","distillery":"Destilerías Unidas S.A.","collection":"USA","country":"Venezuela","base":"Molasses, Virgin Sugarcane Honey","proof":80,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Orange, Vanilla, Toffee, Cocoa, Honey\n• Palate: Toffee, Chocolate, Nutmeg, Caramel, Orange, Oak\n• Finish: Long, Sweet, Smooth, Velvety","rating":7.4,"ratingRaw":"7.4"},{"id":156,"row":160,"name":"Diplomático Selección de Familia","distillery":"Destilerías Unidas S.A.","collection":"USA","country":"Venezuela","base":"Molasses, Virgin Sugarcane Honey","proof":86,"distillation":"Blend","category":"(3) Blended Aged","notes":"• Nose: Caramel, Vanilla, Plum, Oak, Honey, Raisin\n• Palate: Oak, Honey, Spice, Caramel, Fruit, Cocoa\n• Finish: Smooth, Warm, Long, Balanced","rating":7.5,"ratingRaw":"7.5"},{"id":157,"row":161,"name":"Santa Teresa 1796","distillery":"Hacienda Santa Teresa","collection":"USA","country":"Venezuela","base":"Molasses","proof":80,"distillation":"Blend","category":"Blended Long Aged","notes":"• Nose: Caramel, Honey, Almond, Walnut, Oak, Cocoa\n• Palate: Walnut, Oak, Cocoa, Caramel, Vanilla, Leather\n• Finish: Long, Dry, Smooth, Elegant","rating":7.4,"ratingRaw":"7.4"}];
+
+const DEFAULT_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSsXep5R0T6tb7SOgvMpErxQLHITUdzZCr61wXaESuFJkpD77x2id-bdnjISboNAStmS8H3KvoSEUtF/pub?gid=0&single=true&output=csv';
+
+const state = {
+  rums: INITIAL_RUMS.slice(),
+  source: 'snapshot',
+  csvUrl: DEFAULT_CSV_URL,
+  search: '',
+  collection: 'ALL',
+  category: 'ALL',
+  country: 'ALL',
+  base: 'ALL',
+  distillation: 'ALL',
+  quickFilter: 'NONE',
+  sortBy: 'name_asc',
+  theme: 'dark',
+  filterOpen: false,
+  filtered: [],
+  activeId: null
+};
+
+const els = {
+  root: document.documentElement,
+  themeToggleBtn: document.getElementById('themeToggleBtn'),
+  themeIconDark: document.getElementById('themeIconDark'),
+  themeIconLight: document.getElementById('themeIconLight'),
+  settingsBtn: document.getElementById('settingsBtn'),
+  statCount: document.getElementById('statCount'),
+  statCollectionBreakdown: document.getElementById('statCollectionBreakdown'),
+  statTopRated: document.getElementById('statTopRated'),
+  statAvgRating: document.getElementById('statAvgRating'),
+  statHousePicks: document.getElementById('statHousePicks'),
+  statCategoriesCount: document.getElementById('statCategoriesCount'),
+  searchInput: document.getElementById('searchInput'),
+  searchClearBtn: document.getElementById('searchClearBtn'),
+  filterToggleBtn: document.getElementById('filterToggleBtn'),
+  filterBadge: document.getElementById('filterBadge'),
+  filterPanel: document.getElementById('filterPanel'),
+  quickChips: document.getElementById('quickChips'),
+  ccAll: document.getElementById('ccAll'),
+  ccUSA: document.getElementById('ccUSA'),
+  ccCanada: document.getElementById('ccCanada'),
+  ccTransit: document.getElementById('ccTransit'),
+  ccMemoriam: document.getElementById('ccMemoriam'),
+  categorySelect: document.getElementById('categorySelect'),
+  countrySelect: document.getElementById('countrySelect'),
+  baseSelect: document.getElementById('baseSelect'),
+  distillationSelect: document.getElementById('distillationSelect'),
+  sortSelect: document.getElementById('sortSelect'),
+  activeSummary: document.getElementById('activeSummary'),
+  resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+  resultsCount: document.getElementById('resultsCount'),
+  sourceLabel: document.getElementById('sourceLabel'),
+  rumGrid: document.getElementById('rumGrid'),
+  footerCount: document.getElementById('footerCount'),
+  detailModal: document.getElementById('detailModal'),
+  detailCloseBtn: document.getElementById('detailCloseBtn'),
+  detailCategory: document.getElementById('detailCategory'),
+  detailTitle: document.getElementById('detailTitle'),
+  detailDistillery: document.getElementById('detailDistillery'),
+  detailRating: document.getElementById('detailRating'),
+  detailRatingBar: document.getElementById('detailRatingBar'),
+  detailRatingSub: document.getElementById('detailRatingSub'),
+  detailProof: document.getElementById('detailProof'),
+  detailAbv: document.getElementById('detailAbv'),
+  detailCollection: document.getElementById('detailCollection'),
+  detailCountry: document.getElementById('detailCountry'),
+  detailDistillation: document.getElementById('detailDistillation'),
+  detailBase: document.getElementById('detailBase'),
+  detailCategoryFull: document.getElementById('detailCategoryFull'),
+  detailNotesCard: document.getElementById('detailNotesCard'),
+  detailNotesBody: document.getElementById('detailNotesBody'),
+  detailQuickFilters: document.getElementById('detailQuickFilters'),
+  detailPrevBtn: document.getElementById('detailPrevBtn'),
+  detailNextBtn: document.getElementById('detailNextBtn'),
+  detailNavPos: document.getElementById('detailNavPos'),
+  settingsModal: document.getElementById('settingsModal'),
+  settingsCloseBtn: document.getElementById('settingsCloseBtn'),
+  csvUrlInput: document.getElementById('csvUrlInput'),
+  loadCsvBtn: document.getElementById('loadCsvBtn'),
+  resetDataBtn: document.getElementById('resetDataBtn'),
+  csvStatusBox: document.getElementById('csvStatusBox'),
+  toast: document.getElementById('toast')
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  els.toast.textContent = msg;
+  els.toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2400);
+}
+
+function savePrefs() {
+  try {
+    const payload = {
+      schemaVersion: 1,
+      theme: state.theme,
+      sortBy: state.sortBy,
+      csvUrl: state.csvUrl
+    };
+    window.pageVault?.save('app.state', payload).catch(() => {});
+  } catch (e) {}
+}
+
+function applyTheme(theme) {
+  state.theme = theme === 'light' ? 'light' : 'dark';
+  els.root.setAttribute('data-theme', state.theme);
+  els.themeIconDark.style.display = state.theme === 'dark' ? '' : 'none';
+  els.themeIconLight.style.display = state.theme === 'light' ? '' : 'none';
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function collectionClass(col) {
+  const c = (col || '').toLowerCase();
+  if (c === 'usa') return 'col-usa';
+  if (c === 'canada') return 'col-canada';
+  if (c === 'in transit') return 'col-transit';
+  if (c === 'in memoriam') return 'col-memoriam';
+  return '';
+}
+
+function formatProof(proof) {
+  if (proof === null || proof === undefined || proof === '') return 'N/A';
+  if (typeof proof === 'number' && !Number.isNaN(proof)) {
+    return `${proof}`;
+  }
+  return String(proof);
+}
+
+function populateDropdown(selectEl, allLabel, field) {
+  const counts = new Map();
+  for (const r of state.rums) {
+    const v = (r[field] || '').trim();
+    if (!v) continue;
+    counts.set(v, (counts.get(v) || 0) + 1);
+  }
+  const sorted = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  const prev = selectEl.value;
+  selectEl.innerHTML = `<option value="ALL">${escapeHtml(allLabel)} (${state.rums.length})</option>` +
+    sorted.map(([val, cnt]) => `<option value="${escapeHtml(val)}">${escapeHtml(val)} (${cnt})</option>`).join('');
+  if (prev && (prev === 'ALL' || counts.has(prev))) {
+    selectEl.value = prev;
+  } else {
+    selectEl.value = 'ALL';
+  }
+}
+
+function refreshFilterOptions() {
+  populateDropdown(els.categorySelect, 'All Categories', 'category');
+  populateDropdown(els.countrySelect, 'All Countries', 'country');
+  populateDropdown(els.baseSelect, 'All Bases', 'base');
+  populateDropdown(els.distillationSelect, 'All Distillations', 'distillation');
+
+  const colCounts = { USA: 0, Canada: 0, 'In Transit': 0, 'In Memoriam': 0 };
+  for (const r of state.rums) {
+    if (colCounts[r.collection] !== undefined) colCounts[r.collection]++;
+  }
+  els.ccAll.textContent = state.rums.length;
+  els.ccUSA.textContent = colCounts.USA;
+  els.ccCanada.textContent = colCounts.Canada;
+  els.ccTransit.textContent = colCounts['In Transit'];
+  els.ccMemoriam.textContent = colCounts['In Memoriam'];
+  els.footerCount.textContent = `${state.rums.length} bottles listed (${colCounts.USA} USA · ${colCounts.Canada} Canada · ${colCounts['In Transit']} In Transit · ${colCounts['In Memoriam']} In Memoriam)`;
+}
+
+function getActiveFilterCount() {
+  let n = 0;
+  if (state.category !== 'ALL') n++;
+  if (state.country !== 'ALL') n++;
+  if (state.base !== 'ALL') n++;
+  if (state.distillation !== 'ALL') n++;
+  return n;
+}
+
+function filterAndSort() {
+  const q = state.search.trim().toLowerCase();
+  const list = state.rums.filter(r => {
+    if (state.collection !== 'ALL' && r.collection !== state.collection) return false;
+    if (state.category !== 'ALL' && r.category !== state.category) return false;
+    if (state.country !== 'ALL' && r.country !== state.country) return false;
+    if (state.base !== 'ALL' && r.base !== state.base) return false;
+    if (state.distillation !== 'ALL' && r.distillation !== state.distillation) return false;
+
+    if (state.quickFilter === 'HOUSE_PICKS') {
+      if (typeof r.rating !== 'number' || r.rating < 8.5) return false;
+    } else if (state.quickFilter === 'TOP_RATED') {
+      if (typeof r.rating !== 'number' || r.rating < 8.0) return false;
+    } else if (state.quickFilter === 'OVERPROOF') {
+      if (typeof r.proof !== 'number' || r.proof < 110) return false;
+    } else if (state.quickFilter === 'POT_STILL') {
+      if (!(r.distillation || '').toLowerCase().includes('pot')) return false;
+    }
+
+    if (q) {
+      const hay = `${r.name} ${r.distillery} ${r.country} ${r.category} ${r.base} ${r.distillation} ${r.collection} ${r.notes || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    switch (state.sortBy) {
+      case 'rating_desc': {
+        const ra = typeof a.rating === 'number' ? a.rating : -1;
+        const rb = typeof b.rating === 'number' ? b.rating : -1;
+        if (rb !== ra) return rb - ra;
+        return a.name.localeCompare(b.name);
+      }
+      case 'proof_desc': {
+        const pa = typeof a.proof === 'number' ? a.proof : -1;
+        const pb = typeof b.proof === 'number' ? b.proof : -1;
+        if (pb !== pa) return pb - pa;
+        return a.name.localeCompare(b.name);
+      }
+      case 'proof_asc': {
+        const pa = typeof a.proof === 'number' ? a.proof : 9999;
+        const pb = typeof b.proof === 'number' ? b.proof : 9999;
+        if (pa !== pb) return pa - pb;
+        return a.name.localeCompare(b.name);
+      }
+      case 'country_asc': {
+        const ca = (a.country || '').localeCompare(b.country || '');
+        if (ca !== 0) return ca;
+        return a.name.localeCompare(b.name);
+      }
+      default:
+        return a.name.localeCompare(b.name);
+    }
+  });
+
+  state.filtered = list;
+}
+
+function updateSummaryStats() {
+  const list = state.filtered;
+  const total = state.rums.length;
+  els.statCount.innerHTML = `${list.length} <span class="muted">/ ${total}</span>`;
+
+  const cols = { USA: 0, Canada: 0, 'In Transit': 0, 'In Memoriam': 0 };
+  for (const r of list) {
+    if (cols[r.collection] !== undefined) cols[r.collection]++;
+  }
+  const parts = [];
+  if (cols.USA || list.length === total) parts.push(`${cols.USA} USA`);
+  if (cols.Canada || list.length === total) parts.push(`${cols.Canada} Canada`);
+  if (cols['In Transit']) parts.push(`${cols['In Transit']} In Transit`);
+  if (cols['In Memoriam']) parts.push(`${cols['In Memoriam']} In Memoriam`);
+  els.statCollectionBreakdown.textContent = parts.length ? parts.join(' · ') : 'No matching bottles';
+
+  const ratings = list.map(r => r.rating).filter(x => typeof x === 'number' && !Number.isNaN(x));
+  const topRated = ratings.filter(x => x >= 8.0).length;
+  const housePicks = ratings.filter(x => x >= 8.5).length;
+  els.statTopRated.textContent = topRated;
+  els.statAvgRating.textContent = ratings.length
+    ? `Avg RumX ${(ratings.reduce((s, v) => s + v, 0) / ratings.length).toFixed(2)} (${ratings.length} rated)`
+    : 'No rated matches';
+
+  els.statHousePicks.textContent = housePicks;
+  const uniqueCats = new Set(list.map(r => r.category).filter(Boolean)).size;
+  els.statCategoriesCount.textContent = `${uniqueCats} SC ${uniqueCats === 1 ? 'category' : 'categories'}`;
+
+  const activeFilters = getActiveFilterCount();
+  els.filterBadge.textContent = activeFilters;
+  els.filterBadge.classList.toggle('visible', activeFilters > 0);
+  els.filterToggleBtn.classList.toggle('has-filters', activeFilters > 0);
+
+  const labelParts = [];
+  if (state.collection !== 'ALL') labelParts.push(state.collection);
+  if (state.category !== 'ALL') labelParts.push(state.category);
+  if (state.country !== 'ALL') labelParts.push(state.country);
+  if (state.base !== 'ALL') labelParts.push(state.base);
+  if (state.distillation !== 'ALL') labelParts.push(state.distillation);
+  if (state.quickFilter !== 'NONE') {
+    const qMap = {
+      HOUSE_PICKS: 'House Picks (8.5+)',
+      TOP_RATED: 'Highest Rated (8.0+)',
+      OVERPROOF: 'Overproof (110+)',
+      POT_STILL: 'Pot Still'
+    };
+    labelParts.push(qMap[state.quickFilter]);
+  }
+  els.activeSummary.textContent = labelParts.length
+    ? `Filtered by: ${labelParts.join(' • ')}`
+    : 'Showing entire cellar';
+
+  els.resultsCount.innerHTML = `Showing <strong>${list.length}</strong> of <strong>${total}</strong> bottles`;
+  els.searchClearBtn.classList.toggle('visible', state.search.length > 0);
+}
+
+function renderGrid() {
+  const list = state.filtered;
+  if (!list.length) {
+    els.rumGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>No matching bottles found</h3>
+        <p>Try clearing a filter or broadening your search term.</p>
+        <button class="primary-btn" type="button" id="emptyResetBtn">Reset all filters</button>
+      </div>
+    `;
+    const btn = document.getElementById('emptyResetBtn');
+    if (btn) btn.addEventListener('click', resetAllFilters);
+    return;
+  }
+
+  const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>';
+
+  els.rumGrid.innerHTML = list.map(r => {
+    const hasRating = typeof r.rating === 'number' && !Number.isNaN(r.rating);
+    const ratingClass = hasRating ? (r.rating >= 8.5 ? 'rated elite' : 'rated') : '';
+    const ratingText = hasRating ? r.rating.toFixed(1) : 'N/A';
+    const colCls = collectionClass(r.collection);
+    const proofText = formatProof(r.proof);
+    return `
+      <button class="rum-card" type="button" data-id="${r.id}" aria-label="View details for ${escapeHtml(r.name)}">
+        <div class="card-top">
+          <div class="card-heading">
+            <h3 class="card-name">${escapeHtml(r.name)}</h3>
+            <p class="card-distillery">${escapeHtml(r.distillery)}</p>
+          </div>
+          <span class="rating-pill ${ratingClass}" title="RumX Rating">
+            ${hasRating ? starSvg : ''}${escapeHtml(ratingText)}
+          </span>
+        </div>
+        <div class="card-category">${escapeHtml(r.category || 'Uncategorized')}</div>
+        <div class="card-tags">
+          <span class="tag proof">${escapeHtml(proofText)} proof</span>
+          <span class="tag">${escapeHtml(r.country)}</span>
+          <span class="tag">${escapeHtml(r.distillation)}</span>
+          <span class="tag ${colCls}">${escapeHtml(r.collection)}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  els.rumGrid.querySelectorAll('.rum-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const id = Number(card.getAttribute('data-id'));
+      openDetailModal(id);
+    });
+  });
+}
+
+function updateChipStates() {
+  els.quickChips.querySelectorAll('[data-collection]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-collection') === state.collection);
+  });
+  els.quickChips.querySelectorAll('[data-quick]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-quick') === state.quickFilter);
+  });
+}
+
+function renderAll() {
+  filterAndSort();
+  updateChipStates();
+  updateSummaryStats();
+  renderGrid();
+}
+
+function resetAllFilters() {
+  state.search = '';
+  state.collection = 'ALL';
+  state.category = 'ALL';
+  state.country = 'ALL';
+  state.base = 'ALL';
+  state.distillation = 'ALL';
+  state.quickFilter = 'NONE';
+  els.searchInput.value = '';
+  els.categorySelect.value = 'ALL';
+  els.countrySelect.value = 'ALL';
+  els.baseSelect.value = 'ALL';
+  els.distillationSelect.value = 'ALL';
+  renderAll();
+}
+
+function openDetailModal(id) {
+  const idx = state.filtered.findIndex(r => r.id === id);
+  const r = idx >= 0 ? state.filtered[idx] : state.rums.find(x => x.id === id);
+  if (!r) return;
+  state.activeId = r.id;
+
+  els.detailCategory.textContent = r.category || 'Rum';
+  els.detailTitle.textContent = r.name;
+  els.detailDistillery.textContent = r.distillery || '—';
+
+  const hasRating = typeof r.rating === 'number' && !Number.isNaN(r.rating);
+  els.detailRating.textContent = hasRating ? r.rating.toFixed(1) : 'N/A';
+  els.detailRatingBar.style.width = hasRating ? `${Math.min(100, Math.max(0, (r.rating / 10) * 100))}%` : '0%';
+  els.detailRatingSub.textContent = hasRating
+    ? (r.rating >= 8.5 ? 'House Pick tier (8.5+) · RumX / 10' : r.rating >= 8.0 ? 'Top Rated tier (8.0+) · RumX / 10' : 'RumX Community Rating / 10')
+    : 'No RumX rating recorded';
+
+  if (typeof r.proof === 'number' && !Number.isNaN(r.proof)) {
+    els.detailProof.textContent = `${r.proof} Proof`;
+    els.detailAbv.textContent = `${(r.proof / 2).toFixed(1)}% ABV`;
+  } else {
+    els.detailProof.textContent = formatProof(r.proof);
+    els.detailAbv.textContent = 'ABV unavailable';
+  }
+
+  els.detailCollection.textContent = r.collection || '—';
+  els.detailCountry.textContent = r.country || '—';
+  els.detailDistillation.textContent = r.distillation || '—';
+  els.detailBase.textContent = r.base || '—';
+  els.detailCategoryFull.textContent = r.category || '—';
+
+  // Render Tasting Notes (Nose / Palate / Finish)
+  const rawNotes = (r.notes || '').trim();
+  if (rawNotes) {
+    const lines = rawNotes.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const parsedRows = [];
+    for (const line of lines) {
+      const m = line.match(/^[•\-*]?\s*(Nose|Palate|Finish)\s*:\s*(.+)$/i);
+      if (m) {
+        const label = m[1];
+        const items = m[2].split(',').map(x => x.trim()).filter(Boolean);
+        parsedRows.push(`
+          <div class="notes-row">
+            <span class="notes-label">${escapeHtml(label)}</span>
+            <div class="notes-chips">${items.map(item => `<span class="note-chip">${escapeHtml(item)}</span>`).join('')}</div>
+          </div>
+        `);
+      }
+    }
+    if (parsedRows.length) {
+      els.detailNotesBody.innerHTML = parsedRows.join('');
+    } else {
+      els.detailNotesBody.innerHTML = `<div class="notes-plain">${escapeHtml(rawNotes)}</div>`;
+    }
+    els.detailNotesCard.style.display = 'block';
+  } else {
+    els.detailNotesBody.innerHTML = '';
+    els.detailNotesCard.style.display = 'none';
+  }
+
+  els.detailQuickFilters.innerHTML = '';
+  const quickButtons = [
+    { label: `Filter: ${r.category}`, apply: () => { state.category = r.category; els.categorySelect.value = r.category; } },
+    { label: `Filter: ${r.country}`, apply: () => { state.country = r.country; els.countrySelect.value = r.country; } },
+    { label: `Search: ${r.distillery.split(',')[0].trim()}`, apply: () => { const term = r.distillery.split(',')[0].trim(); state.search = term; els.searchInput.value = term; } }
+  ];
+  quickButtons.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = item.label;
+    b.addEventListener('click', () => {
+      item.apply();
+      closeDetailModal();
+      renderAll();
+    });
+    els.detailQuickFilters.appendChild(b);
+  });
+
+  const pos = idx >= 0 ? idx + 1 : 1;
+  const total = state.filtered.length || 1;
+  els.detailNavPos.textContent = `${pos} / ${total}`;
+  els.detailPrevBtn.disabled = state.filtered.length <= 1;
+  els.detailNextBtn.disabled = state.filtered.length <= 1;
+
+  els.detailModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetailModal() {
+  els.detailModal.classList.remove('open');
+  document.body.style.overflow = '';
+  state.activeId = null;
+}
+
+function stepDetail(delta) {
+  if (!state.filtered.length || state.activeId === null) return;
+  const idx = state.filtered.findIndex(r => r.id === state.activeId);
+  if (idx === -1) return;
+  const nextIdx = (idx + delta + state.filtered.length) % state.filtered.length;
+  openDetailModal(state.filtered[nextIdx].id);
+}
+
+function openSettingsModal() {
+  els.csvUrlInput.value = state.csvUrl || DEFAULT_CSV_URL;
+  els.settingsModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSettingsModal() {
+  els.settingsModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQuotes = false; }
+      else { cur += ch; }
+    } else {
+      if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\r') { if (next === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else { cur += ch; }
+    }
+  }
+  if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function parseLiveRumsFromCSV(csvText) {
+  const rows = parseCSV(csvText);
+  let headerIdx = -1;
+  for (let i = 0; i < Math.min(12, rows.length); i++) {
+    const lower = rows[i].map(c => (c || '').trim().toLowerCase());
+    if (lower.includes('name') && lower.includes('distillery')) { headerIdx = i; break; }
+  }
+  if (headerIdx === -1) throw new Error('Could not find expected header row (Name, Distillery, ...).');
+  const headers = rows[headerIdx].map(c => (c || '').trim().toLowerCase());
+  const col = (name) => headers.findIndex(h => h.includes(name));
+  const iName = col('name'), iDist = col('distillery'), iCol = col('collection'),
+        iCountry = col('country'), iBase = col('fermentable'), iProof = col('proof'),
+        iDistill = col('distillation'), iCat = col('category'), iRating = col('rumx');
+  const iNotes = col('tasting') >= 0 ? col('tasting') : col('notes');
+  const parsed = [];
+  for (let i = headerIdx + 1; i < rows.length; i++) {
+    const r = rows[i];
+    const name = (r[iName] || '').trim();
+    if (!name) continue;
+    const rawProof = (r[iProof] || '').trim();
+    const numProof = parseFloat(rawProof);
+    const rawRating = (r[iRating] || '').trim();
+    const numRating = rawRating && rawRating.toUpperCase() !== 'N/A' ? parseFloat(rawRating) : NaN;
+    parsed.push({
+      id: parsed.length + 1,
+      row: i + 1,
+      name,
+      distillery: (r[iDist] || '').trim(),
+      collection: (r[iCol] || '').trim(),
+      country: (r[iCountry] || '').trim(),
+      base: (r[iBase] || '').trim(),
+      proof: Number.isNaN(numProof) ? (rawProof || null) : (Number.isInteger(numProof) ? numProof : Number(numProof.toFixed(2))),
+      distillation: (r[iDistill] || '').trim(),
+      category: (r[iCat] || '').trim(),
+      notes: iNotes >= 0 ? (r[iNotes] || '').trim() : '',
+      rating: Number.isNaN(numRating) ? null : Number(numRating.toFixed(2)),
+      ratingRaw: rawRating || 'N/A'
+    });
+  }
+  if (!parsed.length) throw new Error('CSV contained no bottle rows after the header.');
+  return parsed;
+}
+
+async function handleLoadCsv() {
+  const url = els.csvUrlInput.value.trim();
+  if (!url || !url.startsWith('https://')) {
+    els.csvStatusBox.className = 'status-box err';
+    els.csvStatusBox.textContent = 'Please paste a valid https:// published Google Sheets CSV URL.';
+    return;
+  }
+  els.loadCsvBtn.disabled = true;
+  els.loadCsvBtn.textContent = 'Loading…';
+  els.csvStatusBox.className = 'status-box';
+  els.csvStatusBox.textContent = 'Fetching published CSV…';
+  try {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    const parsed = parseLiveRumsFromCSV(text);
+    state.rums = parsed;
+    state.source = 'live';
+    state.csvUrl = url;
+    savePrefs();
+    refreshFilterOptions();
+    renderAll();
+    els.sourceLabel.textContent = `Live CSV · ${parsed.length} bottles loaded`;
+    els.csvStatusBox.className = 'status-box ok';
+    els.csvStatusBox.textContent = `Loaded ${parsed.length} bottles from your published CSV.`;
+    showToast(`Menu updated with ${parsed.length} bottles`);
+  } catch (err) {
+    els.csvStatusBox.className = 'status-box err';
+    els.csvStatusBox.textContent = `Could not load CSV (${err.message}). Make sure the tab is published as CSV via File → Share → Publish to web.`;
+  } finally {
+    els.loadCsvBtn.disabled = false;
+    els.loadCsvBtn.textContent = 'Load Published CSV';
+  }
+}
+
+function handleResetData() {
+  state.rums = INITIAL_RUMS.slice();
+  state.source = 'snapshot';
+  state.csvUrl = DEFAULT_CSV_URL;
+  els.csvUrlInput.value = DEFAULT_CSV_URL;
+  savePrefs();
+  refreshFilterOptions();
+  resetAllFilters();
+  els.sourceLabel.textContent = 'Snapshot from Google Sheet · Rum Inventory';
+  els.csvStatusBox.className = 'status-box';
+  els.csvStatusBox.innerHTML = 'Currently displaying built-in snapshot (157 rows from rows 5–161 of <strong>Rum Inventory</strong>: 149 USA, 5 Canada, 2 In Transit, 1 In Memoriam; summary cell B2 counts USA + Canada = 154).';
+  showToast('Reset to built-in snapshot');
+}
+
+els.themeToggleBtn.addEventListener('click', () => {
+  applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  savePrefs();
+});
+els.settingsBtn.addEventListener('click', openSettingsModal);
+els.settingsCloseBtn.addEventListener('click', closeSettingsModal);
+els.settingsModal.addEventListener('click', (e) => { if (e.target === els.settingsModal) closeSettingsModal(); });
+els.loadCsvBtn.addEventListener('click', handleLoadCsv);
+els.resetDataBtn.addEventListener('click', handleResetData);
+els.searchInput.addEventListener('input', () => { state.search = els.searchInput.value; renderAll(); });
+els.searchClearBtn.addEventListener('click', () => { state.search = ''; els.searchInput.value = ''; els.searchInput.focus(); renderAll(); });
+els.filterToggleBtn.addEventListener('click', () => {
+  state.filterOpen = !state.filterOpen;
+  els.filterPanel.classList.toggle('open', state.filterOpen);
+  els.filterToggleBtn.setAttribute('aria-expanded', String(state.filterOpen));
+});
+els.quickChips.addEventListener('click', (e) => {
+  const colBtn = e.target.closest('[data-collection]');
+  if (colBtn) { state.collection = colBtn.getAttribute('data-collection'); renderAll(); return; }
+  const qBtn = e.target.closest('[data-quick]');
+  if (qBtn) {
+    const q = qBtn.getAttribute('data-quick');
+    state.quickFilter = state.quickFilter === q ? 'NONE' : q;
+    renderAll();
+  }
+});
+els.categorySelect.addEventListener('change', () => { state.category = els.categorySelect.value; renderAll(); });
+els.countrySelect.addEventListener('change', () => { state.country = els.countrySelect.value; renderAll(); });
+els.baseSelect.addEventListener('change', () => { state.base = els.baseSelect.value; renderAll(); });
+els.distillationSelect.addEventListener('change', () => { state.distillation = els.distillationSelect.value; renderAll(); });
+els.sortSelect.addEventListener('change', () => { state.sortBy = els.sortSelect.value; savePrefs(); renderAll(); });
+els.resetFiltersBtn.addEventListener('click', resetAllFilters);
+els.detailCloseBtn.addEventListener('click', closeDetailModal);
+els.detailModal.addEventListener('click', (e) => { if (e.target === els.detailModal) closeDetailModal(); });
+els.detailPrevBtn.addEventListener('click', () => stepDetail(-1));
+els.detailNextBtn.addEventListener('click', () => stepDetail(1));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (els.detailModal.classList.contains('open')) closeDetailModal();
+    if (els.settingsModal.classList.contains('open')) closeSettingsModal();
+  } else if (els.detailModal.classList.contains('open')) {
+    if (e.key === 'ArrowLeft') stepDetail(-1);
+    if (e.key === 'ArrowRight') stepDetail(1);
+  }
+});
+
+async function init() {
+  if (window.innerWidth >= 900) {
+    state.filterOpen = true;
+    els.filterPanel.classList.add('open');
+    els.filterToggleBtn.setAttribute('aria-expanded', 'true');
+  }
+  try {
+    const saved = await window.pageVault?.load('app.state');
+    if (saved && typeof saved === 'object') {
+      if (saved.theme) applyTheme(saved.theme);
+      if (saved.sortBy) { state.sortBy = saved.sortBy; els.sortSelect.value = saved.sortBy; }
+      if (typeof saved.csvUrl === 'string') state.csvUrl = saved.csvUrl;
+    }
+  } catch (e) {}
+  window.pageVault?.onRestore?.(async () => {
+    try {
+      const saved = await window.pageVault?.load('app.state');
+      if (saved && typeof saved === 'object') {
+        if (saved.theme) applyTheme(saved.theme);
+        if (saved.sortBy) { state.sortBy = saved.sortBy; els.sortSelect.value = saved.sortBy; }
+        if (typeof saved.csvUrl === 'string') state.csvUrl = saved.csvUrl;
+        renderAll();
+      }
+    } catch (e) {}
+  });
+  if (!state.csvUrl) state.csvUrl = DEFAULT_CSV_URL;
+  els.csvUrlInput.value = state.csvUrl;
+  refreshFilterOptions();
+  renderAll();
+  autoRefreshFromCsv(state.csvUrl);
+}
+
+async function autoRefreshFromCsv(url) {
+  if (!url || !url.startsWith('https://')) return;
+  try {
+    const res = await fetch(url, { mode: 'cors', cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    const parsed = parseLiveRumsFromCSV(text);
+    state.rums = parsed;
+    state.source = 'live';
+    refreshFilterOptions();
+    renderAll();
+    els.sourceLabel.textContent = `Live CSV · ${parsed.length} bottles`;
+    els.csvStatusBox.className = 'status-box ok';
+    els.csvStatusBox.textContent = `Live sync active: loaded ${parsed.length} bottles from your published Google Sheet.`;
+  } catch (err) {
+    // Gracefully keep embedded 157-bottle snapshot if offline or fetch fails
+    els.sourceLabel.textContent = `Snapshot · ${state.rums.length} bottles (offline fallback)`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
